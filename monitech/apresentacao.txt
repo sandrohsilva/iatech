@@ -1,0 +1,13 @@
+O mundo passa por uma transformação sem precedentes, e a pergunta que fica é: como manter a relevância humana na ciência, na pesquisa e na inovação?
+
+Com o avanço da Inteligência Artificial e a velocidade com que descobertas se tornam obsoletas, a régua cognitiva subiu. Não podemos mais nos dar ao luxo de aprender e ensinar modelos defasados. Quando passamos anos visualizando elétrons girando em órbitas perfeitas — como nos livros didáticos tradicionais — criamos um viés cognitivo que dificulta compreender a realidade quântica, a dualidade onda-partícula e a fronteira real da ciência. Manter-se atualizado exige multidisciplinaridade e ferramentas à altura desse desafio.
+
+É por isso que criamos o Terminal Monitech.
+
+Inspirado nos terminais financeiros das bolsas de valores, o aplicativo mapeia fatos relevantes na fronteira do conhecimento em tempo real.
+
+Como funciona: O sistema estreia com 139 fontes de feeds organizadas por tickers que conectam áreas da ciência e seus respectivos temas.
+
+Acesso transparente: O Terminal Monitech é gratuito. Ele atua exclusivamente como uma ferramenta de monitoramento e pesquisa — todo o conteúdo é aberto diretamente no site original, respeitando integralmente o trabalho, os paywalls e os logins de cada publicação.
+
+Nosso objetivo é simples: oferecer um radar eficiente para ajudar pesquisadores, estudantes e curiosos a atravessar essa nova era do conhecimento.

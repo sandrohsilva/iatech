@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MoniTech Terminal — iA Tech</title>
+
+  <meta name="description"
+    content="MoniTech Terminal: Ciência e tecnologia em tempo real, num só lugar. Gratuito para Windows, em 6 idiomas.">
+  <meta name="author" content="Sandro Herculino da Silva / iA Tech">
+  <meta name="theme-color" content="#0f172a">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="MoniTech Terminal — iA Tech">
+  <meta property="og:description"
+    content="Ciência e tecnologia em tempo real, num só lugar. Gratuito para Windows, em 6 idiomas.">
+  <meta property="og:image" content="tela-monitech.webp">
+  <meta property="og:type" content="website">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/webp" href="original_source.webp">
+
+  <!-- Google Fonts (Inter, Outfit & JetBrains Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Google Tag Manager -->
+  <script>(function (w, d, s, l, i) {
+      w[l] = w[l] || []; w[l].push({
+        'gtm.start':
+          new Date().getTime(), event: 'gtm.js'
+      }); var f = d.getElementsByTagName(s)[0],
+        j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+          'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-5LF766N');</script>
+  <!-- End Google Tag Manager -->
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-B4Q9MK1J0K"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-B4Q9MK1J0K');
+  </script>
+
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-subtle: #64748b;
+      --accent: #0284c7;
+      --accent-dark: #0369a1;
+      --accent-soft: #e0f2fe;
+      --terminal-bg: #0b1120;
+      --terminal-border: #1e293b;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --display: 'Outfit', 'Inter', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-logo-wrap {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .brand-name {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--text-subtle);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .back-link {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: 6px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .back-link:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 5px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .lang-btn:hover {
+      color: var(--text);
+    }
+
+    .lang-btn.active {
+      background: var(--surface);
+      color: var(--accent-dark);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 48px 0 36px;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    .hero-title-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hero-logo-card {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-logo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .hero h1 {
+      font-family: var(--display);
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.05rem, 2vw, 1.3rem);
+      color: var(--text-muted);
+      max-width: 720px;
+      margin: 0 auto 24px;
+      font-weight: 500;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .cta-download-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--accent);
+      color: #ffffff;
+      font-family: var(--display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 14px 28px;
+      border-radius: 12px;
+      text-decoration: none;
+      box-shadow: 0 8px 20px -4px rgba(2, 132, 199, 0.45);
+      transition: background 0.15s, transform 0.15s, box-shadow 0.15s;
+    }
+
+    .cta-download-btn:hover {
+      background: var(--accent-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px -4px rgba(3, 105, 161, 0.5);
+    }
+
+    .cta-releases-link {
+      font-size: 0.82rem;
+      color: var(--text-subtle);
+      text-decoration: none;
+    }
+
+    .cta-releases-link:hover {
+      color: var(--accent-dark);
+      text-decoration: underline;
+    }
+
+    /* Screenshot Showcase */
+    .showcase-card {
+      background: var(--terminal-bg);
+      border: 1px solid var(--terminal-border);
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: 0 20px 45px -12px rgba(15, 23, 42, 0.25);
+      position: relative;
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .showcase-img-wrap {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: zoom-in;
+      background: #020617;
+    }
+
+    .showcase-img-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .showcase-img-wrap:hover img {
+      transform: scale(1.01);
+    }
+
+    .zoom-hint {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      background: rgba(15, 23, 42, 0.86);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(6px);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .zoom-hint:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Main Content Sections */
+    .content-grid {
+      max-width: 920px;
+      margin: 40px auto 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+
+    .section-card.manifesto {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      border-color: #334155;
+    }
+
+    .section-card.manifesto h2 {
+      color: #38bdf8;
+    }
+
+    .section-card.manifesto p {
+      color: #e2e8f0;
+    }
+
+    .section-card h2 {
+      font-family: var(--display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .section-card h3 {
+      font-family: var(--display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 24px 0 12px;
+      color: var(--text);
+    }
+
+    .section-card p {
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .section-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-card ul,
+    .section-card ol {
+      padding-left: 22px;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .section-card li strong {
+      color: var(--text);
+    }
+
+    /* Ticker Categories */
+    .ticker-groups {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin: 18px 0;
+    }
+
+    .ticker-group {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .ticker-group-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .ticker-list {
+      list-style: none !important;
+      padding-left: 0 !important;
+      gap: 6px !important;
+      font-size: 0.9rem;
+    }
+
+    code.ticker {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--terminal-bg);
+      color: #38bdf8;
+      padding: 2px 7px;
+      border-radius: 5px;
+      margin-right: 4px;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(2, 6, 23, 0.92);
+      backdrop-filter: blur(6px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-toolbar {
+      position: fixed;
+      top: 16px;
+      right: 20px;
+      display: flex;
+      gap: 10px;
+      z-index: 1002;
+    }
+
+    .lightbox-btn {
+      background: rgba(30, 41, 59, 0.9);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .lightbox-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .lightbox-scroll {
+      max-width: 100%;
+      max-height: 90vh;
+      overflow: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-scroll img {
+      max-width: 94vw;
+      max-height: 88vh;
+      border-radius: 8px;
+      transition: transform 0.2s ease;
+      transform-origin: center center;
+    }
+
+    .lightbox-scroll img.zoomed {
+      max-width: none;
+      max-height: none;
+      width: 150%;
+      cursor: zoom-out;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 28px 20px;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--text-subtle);
+    }
+
+    footer a {
+      color: var(--accent-dark);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      .section-card {
+        padding: 22px 18px;
+      }
+
+      .hero {
+        padding: 32px 0 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5LF766N" height="0" width="0"
+      style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand-group">
+        <div class="brand-logo-wrap">
+          <img src="original_source.webp" alt="MoniTech Terminal Logo">
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">MoniTech Terminal</span>
+          <span class="brand-sub">iA Tech</span>
+        </div>
+      </a>
+
+      <div class="topbar-right">
+        <a href="../index.html" class="back-link" id="nav-back">← iA Tech</a>
+        <div class="lang-switcher" role="group" aria-label="Language">
+          <button class="lang-btn" data-lang="pt">PT</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="es">ES</button>
+          <button class="lang-btn" data-lang="de">DE</button>
+          <button class="lang-btn" data-lang="it">IT</button>
+          <button class="lang-btn" data-lang="fr">FR</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-badge" id="hero-badge"></div>
+      <div class="hero-title-row">
+        <div class="hero-logo-card">
+          <img src="original_source.webp" alt="MoniTech Logo">
+        </div>
+        <h1>MoniTech Terminal</h1>
+      </div>
+      <p class="hero-subtitle" id="hero-subtitle"></p>
+
+      <div class="hero-cta-group">
+        <a href="https://github.com/sandrohsilva/terminal-monitech-releases/releases/download/v1.0.0/monitech-1.0.0.Setup.exe"
+          class="cta-download-btn" id="cta-download-btn" target="_blank" rel="noopener noreferrer">
+          ⬇ <span id="cta-download-text"></span>
+        </a>
+        <a href="https://github.com/sandrohsilva/terminal-monitech-releases/releases/latest"
+          class="cta-releases-link" id="cta-releases-link" target="_blank" rel="noopener noreferrer"></a>
+      </div>
+
+      <!-- Main Screenshot Showcase -->
+      <div class="showcase-card">
+        <div class="showcase-img-wrap" id="open-lightbox" role="button" tabindex="0" aria-label="Expandir imagem">
+          <img src="tela-monitech.webp" alt="MoniTech Terminal — Tela principal">
+          <button type="button" class="zoom-hint" id="zoom-hint-btn">🔍 <span id="zoom-hint-text"></span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Content -->
+    <div class="content-grid" id="content-root"></div>
+  </main>
+
+  <footer>
+    <p id="footer-copy"></p>
+    <p style="margin-top: 6px;"><a href="../index.html">www.iatech.com.br</a></p>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="lightbox-toolbar">
+      <button type="button" class="lightbox-btn" id="lb-toggle-zoom">🔍 + / -</button>
+      <button type="button" class="lightbox-btn" id="lb-close">✕</button>
+    </div>
+    <div class="lightbox-scroll">
+      <img src="tela-monitech.webp" alt="MoniTech Terminal — Full View" id="lb-img">
+    </div>
+  </div>
+
+  <script>
+    const TRANSLATIONS = {
+      pt: {
+        metaTitle: "MoniTech Terminal — Ciência e tecnologia em tempo real | iA Tech",
+        navBack: "← Voltar para iA Tech",
+        badge: "Gratuito · Windows · Em 6 idiomas · © 2026 Sandro Herculino da Silva / iATech",
+        subtitle: "Ciência e tecnologia em tempo real, num só lugar.",
+        downloadCta: "Download Gratuito (Windows)",
+        releasesLink: "GitHub Releases (última versão)",
+        zoomHint: "Ampliar tela",
+        footer: "© 2026 Sandro Herculino da Silva / iATech — Distribuído gratuitamente.",
+        manifestoTitle: "Apresentação & Motivação",
+        manifestoParas: [
+          "O mundo passa por uma transformação sem precedentes, e a pergunta que fica é: como manter a relevância humana na ciência, na pesquisa e na inovação?",
+          "Com o avanço da Inteligência Artificial e a velocidade com que descobertas se tornam obsoletas, a régua cognitiva subiu. Não podemos mais nos dar ao luxo de aprender e ensinar modelos defasados. Quando passamos anos visualizando elétrons girando em órbitas perfeitas — como nos livros didáticos tradicionais — criamos um viés cognitivo que dificulta compreender a realidade quântica, a dualidade onda-partícula e a fronteira real da ciência. Manter-se atualizado exige multidisciplinaridade e ferramentas à altura desse desafio.",
+          "É por isso que criamos o Terminal Monitech.",
+          "Inspirado nos terminais financeiros das bolsas de valores, o aplicativo mapeia fatos relevantes na fronteira do conhecimento em tempo real.",
+          "<strong>Como funciona:</strong> O sistema estreia com 139 fontes de feeds organizadas por tickers que conectam áreas da ciência e seus respectivos temas.",
+          "<strong>Acesso transparente:</strong> O Terminal Monitech é gratuito. Ele atua exclusivamente como uma ferramenta de monitoramento e pesquisa — todo o conteúdo é aberto diretamente no site original, respeitando integralmente o trabalho, os paywalls e os logins de cada publicação.",
+          "Nosso objetivo é simples: oferecer um radar eficiente para ajudar pesquisadores, estudantes e curiosos a atravessar essa nova era do conhecimento."
+        ],
+        whatIsTitle: "O que é",
+        whatIsParas: [
+          "Todos os dias surgem novas descobertas, estudos, lançamentos e regulações em ciência e tecnologia. Elas estão espalhadas por centenas de revistas, agências e portais. Acompanhar tudo isso exige tempo, e o que importa acaba se perdendo no meio do volume.",
+          "O MoniTech Terminal reúne essas informações numa única tela, organizada por tema e atualizada automaticamente. A ideia vem dos terminais usados por profissionais do mercado financeiro para acompanhar o mercado minuto a minuto. Aqui, em vez de ações e cotações, você acompanha o avanço do conhecimento."
+        ],
+        whoForTitle: "Para quem é",
+        whoForItems: [
+          "<strong>Estudantes:</strong> para acompanhar a sua área e encontrar temas para trabalhos, TCCs e projetos.",
+          "<strong>Pesquisadores:</strong> para saber o que acabou de ser publicado e o que está ganhando força no seu campo e nos vizinhos.",
+          "<strong>Professores:</strong> para trazer exemplos atuais para a sala de aula e manter o conteúdo das disciplinas em dia.",
+          "<strong>Empresas e startups:</strong> para acompanhar tendências, tecnologias emergentes, regulações e movimentos do setor, e decidir com informação atualizada."
+        ],
+        howWorksTitle: "Como funciona",
+        tickersTitle: "Temas com códigos curtos",
+        tickersIntro: "Cada área do conhecimento tem um código de 2 ou 3 letras, chamado de ticker, como no mercado financeiro. São 54 temas prontos, por exemplo:",
+        tickersOutro: "Basta digitar o código na linha de comando para ver tudo sobre aquele tema.",
+        tickerGroups: [
+          {
+            title: "Inteligência artificial",
+            items: [
+              "<code class='ticker'>LLM</code> modelos de linguagem",
+              "<code class='ticker'>AGT</code> agentes de IA",
+              "<code class='ticker'>ALN</code> segurança de IA",
+              "<code class='ticker'>AIS</code> IA aplicada à ciência",
+              "e mais 7 temas; o comando <code class='ticker'>IA</code> reúne todos de uma vez"
+            ]
+          },
+          {
+            title: "Tecnologia",
+            items: [
+              "<code class='ticker'>CPQ</code> computação quântica",
+              "<code class='ticker'>SEM</code> semicondutores",
+              "<code class='ticker'>CYB</code> cibersegurança",
+              "<code class='ticker'>ROB</code> robótica",
+              "<code class='ticker'>DRN</code> drones",
+              "linguagens como <code class='ticker'>PYT</code> (Python) e <code class='ticker'>RST</code> (Rust)"
+            ]
+          },
+          {
+            title: "Saúde e vida",
+            items: [
+              "<code class='ticker'>MED</code> medicina",
+              "<code class='ticker'>GEN</code> genômica",
+              "<code class='ticker'>NEU</code> neurociência",
+              "<code class='ticker'>MIC</code> microbiologia",
+              "<code class='ticker'>IMM</code> imunologia",
+              "<code class='ticker'>PHA</code> fármacos",
+              "<code class='ticker'>EPI</code> saúde pública"
+            ]
+          },
+          {
+            title: "Ciências da Terra e do espaço",
+            items: [
+              "<code class='ticker'>AST</code> astronomia",
+              "<code class='ticker'>PLA</code> ciências planetárias",
+              "<code class='ticker'>ENV</code> clima e meio ambiente",
+              "<code class='ticker'>OCE</code> oceanos",
+              "<code class='ticker'>GEO</code> geociências",
+              "<code class='ticker'>AGR</code> agricultura"
+            ]
+          },
+          {
+            title: "Ciências básicas",
+            items: [
+              "<code class='ticker'>QPH</code> física quântica",
+              "<code class='ticker'>HEP</code> partículas",
+              "<code class='ticker'>CHM</code> química",
+              "<code class='ticker'>MAT</code> materiais",
+              "<code class='ticker'>MTH</code> matemática",
+              "<code class='ticker'>PSY</code> psicologia",
+              "<code class='ticker'>ARC</code> arqueologia"
+            ]
+          }
+        ],
+        onScreenTitle: "O que você vê na tela",
+        onScreenItems: [
+          "<strong>Notícias principais</strong> de todas as fontes, com busca e filtros.",
+          "<strong>Notícias de um tema:</strong> só o que fala do assunto escolhido.",
+          "<strong>Gráfico de atividade:</strong> quantos artigos científicos o tema teve por ano. Com ele você percebe se uma área está crescendo ou esfriando, e pode comparar duas áreas.",
+          "<strong>Mapa de calor:</strong> quais temas estão mais movimentados agora.",
+          "<strong>Ficha do tema:</strong> o que ele cobre, quais termos são acompanhados e quais fontes são as mais relevantes."
+        ],
+        onScreenNote: "A tela se divide em até 4 painéis, que você organiza como preferir e pode salvar. Também dá para levar um painel para um segundo monitor.",
+        attentionTitle: "O que merece atenção",
+        attentionItems: [
+          "Quando o mesmo assunto aparece em <strong>duas ou mais fontes diferentes</strong>, a notícia ganha o selo de <strong>alto impacto</strong>.",
+          "Etiquetas mostram o tipo de novidade: descoberta, estudo, ensaio clínico, aprovação, lançamento, financiamento, regulação ou vulnerabilidade de segurança.",
+          "Uma faixa de manchetes passa logo abaixo da linha de comando com os destaques do momento."
+        ],
+        sourcesTitle: "As fontes",
+        sourcesIntro: "O MoniTech acompanha <strong>mais de 130 fontes públicas e reconhecidas</strong>. Elas se dividem em:",
+        sourcesList: [
+          "<strong>Revistas e editoras científicas:</strong> Nature e Springer Nature, IEEE, PLOS, eLife, Frontiers, American Physical Society, Annual Reviews, entre outras.",
+          "<strong>Pré-publicações:</strong> arXiv, bioRxiv, medRxiv e similares, onde os pesquisadores divulgam estudos antes da revisão formal. É onde muitas novidades aparecem primeiro.",
+          "<strong>Agências governamentais e de pesquisa:</strong> NASA, NOAA, CERN, ESA, ESO, NIST, a Biblioteca Nacional de Medicina dos EUA, o Centro Europeu de Prevenção e Controle de Doenças, a agência de cibersegurança dos EUA, entre outras.",
+          "<strong>Imprensa científica e de tecnologia:</strong> ScienceDaily, Phys.org, New Scientist, The Conversation, BBC, The Guardian, Wired, Universe Today, Carbon Brief, entre muitas outras.",
+          "<strong>Fontes da indústria e da engenharia:</strong> publicações especializadas em semicondutores, energia, agricultura, drones e eletrônica.",
+          "<strong>Canais oficiais de projetos e empresas:</strong> blogs das linguagens Python, Rust e Go, e de laboratórios como Google DeepMind, OpenAI, Hugging Face e Mistral AI.",
+          "<strong>Bases de dados de publicações científicas:</strong> OpenAlex, usada para medir a atividade de cada tema no gráfico, e Crossref, que faz parte do catálogo."
+        ],
+        sourcesGoodToKnowTitle: "Bom saber sobre as fontes",
+        sourcesGoodToKnow: [
+          "<strong>Todas as fontes são públicas.</strong> O MoniTech lê os canais que as próprias fontes oferecem para divulgar o seu conteúdo (feeds de notícias e serviços abertos de dados).",
+          "<strong>O conteúdo pertence a cada fonte.</strong> O MoniTech mostra o título, um resumo curto e o link. A notícia completa é lida no site de origem, pelo leitor embutido no app ou no seu navegador.",
+          "<strong>Algumas fontes podem cobrar.</strong> Certas revistas e jornais exigem assinatura, cadastro ou pagamento para ler o texto completo. Essas condições são definidas por cada fonte, não pelo MoniTech.",
+          "<strong>As notícias aparecem no idioma original.</strong> A maioria das fontes publica em inglês. Os menus e botões do app ficam no seu idioma, mas o texto das notícias não é traduzido.",
+          "<strong>Confira sempre a fonte original.</strong> As informações são reunidas automaticamente e podem ter atrasos, erros ou omissões."
+        ],
+        privacyTitle: "Privacidade",
+        privacyItems: [
+          "Não precisa de cadastro nem de login.",
+          "O app não coleta dados sobre você nem sobre o que você lê.",
+          "Suas preferências e áreas de trabalho ficam salvas apenas no seu computador.",
+          "O app só acessa a internet para buscar as notícias e os dados de publicações."
+        ],
+        languagesTitle: "Idiomas",
+        languagesIntro: "A interface está disponível em <strong>português, inglês, espanhol, francês, italiano e alemão</strong>.",
+        languagesItems: [
+          "Na instalação, o MoniTech detecta o idioma do seu Windows; se não for um desses, abre em inglês.",
+          "Para trocar, use a tela <strong>Sobre</strong> (ícone ⓘ) ou digite, por exemplo, <code class='ticker'>LANG PT</code>."
+        ],
+        gettingStartedTitle: "Primeiros passos",
+        gettingStartedItems: [
+          "Instale e abra o MoniTech Terminal.",
+          "Leia e aceite os termos de uso, só na primeira vez.",
+          "Digite o código de um tema na linha de comando, por exemplo <code class='ticker'>LLM</code>, e tecle Enter.",
+          "Digite <code class='ticker'>IA</code> para ver só as notícias de inteligência artificial.",
+          "Digite <code class='ticker'>HELP</code> a qualquer momento para ver todos os comandos e atalhos."
+        ],
+        freeTitle: "Gratuito e sem garantias",
+        freeText: "O MoniTech Terminal é distribuído <strong>gratuitamente</strong>. É fornecido \"no estado em que se encontra\", sem garantias de qualquer tipo. O texto completo dos termos está no próprio aplicativo, na tela <strong>Sobre · Termos de uso</strong>."
+      },
+      en: {
+        metaTitle: "MoniTech Terminal — Science & Technology in Real Time | iA Tech",
+        navBack: "← Back to iA Tech",
+        badge: "Free · Windows · 6 Languages · © 2026 Sandro Herculino da Silva / iATech",
+        subtitle: "Science and technology in real time, in one place.",
+        downloadCta: "Free Download (Windows)",
+        releasesLink: "GitHub Releases (latest version)",
+        zoomHint: "Expand screenshot",
+        footer: "© 2026 Sandro Herculino da Silva / iATech — Distributed free of charge.",
+        manifestoTitle: "Statement & Motivation",
+        manifestoParas: [
+          "The world is undergoing an unprecedented transformation, and the question remains: how do we preserve human relevance in science, research, and innovation?",
+          "With the rise of Artificial Intelligence and the speed at which discoveries become obsolete, the cognitive bar has risen. We can no longer afford to learn and teach outdated models. When we spend years picturing electrons orbiting in neat circles — as in traditional textbooks — we build a cognitive bias that makes it harder to grasp quantum reality, wave-particle duality, and the true frontier of science. Staying current requires multidisciplinarity and tools equal to that challenge.",
+          "That is why we created MoniTech Terminal.",
+          "Inspired by stock-exchange financial terminals, the application maps relevant developments at the frontier of knowledge in real time.",
+          "<strong>How it works:</strong> The system launches with 139 feed sources organized by tickers that connect scientific fields and their respective topics.",
+          "<strong>Transparent access:</strong> MoniTech Terminal is free. It acts exclusively as a monitoring and research tool — all content opens directly on the original website, fully respecting each publication's work, paywalls, and logins.",
+          "Our goal is simple: to offer an efficient radar to help researchers, students, and curious minds navigate this new era of knowledge."
+        ],
+        whatIsTitle: "What it is",
+        whatIsParas: [
+          "Every day brings new discoveries, studies, releases, and regulations in science and technology. They are scattered across hundreds of journals, agencies, and portals. Keeping up takes time, and what matters gets lost in the volume.",
+          "MoniTech Terminal brings this information together on a single screen, organized by topic and updated automatically. The idea comes from the terminals used by financial professionals to track markets minute by minute. Here, instead of stocks and quotes, you track the advance of knowledge."
+        ],
+        whoForTitle: "Who it is for",
+        whoForItems: [
+          "<strong>Students:</strong> to follow your field and find topics for papers, theses, and projects.",
+          "<strong>Researchers:</strong> to see what was just published and what is gaining momentum in your field and adjacent ones.",
+          "<strong>Educators:</strong> to bring current examples into the classroom and keep course material up to date.",
+          "<strong>Companies & startups:</strong> to track trends, emerging technologies, regulations, and sector movements, and make informed decisions."
+        ],
+        howWorksTitle: "How it works",
+        tickersTitle: "Topics with short codes",
+        tickersIntro: "Each area of knowledge has a 2- or 3-letter code, called a ticker, just like in financial markets. There are 54 ready-made topics, for example:",
+        tickersOutro: "Just type the code in the command line to see everything about that topic.",
+        tickerGroups: [
+          {
+            title: "Artificial Intelligence",
+            items: [
+              "<code class='ticker'>LLM</code> language models",
+              "<code class='ticker'>AGT</code> AI agents",
+              "<code class='ticker'>ALN</code> AI safety",
+              "<code class='ticker'>AIS</code> AI for science",
+              "plus 7 more topics; <code class='ticker'>IA</code> gathers all of them at once"
+            ]
+          },
+          {
+            title: "Technology",
+            items: [
+              "<code class='ticker'>CPQ</code> quantum computing",
+              "<code class='ticker'>SEM</code> semiconductors",
+              "<code class='ticker'>CYB</code> cybersecurity",
+              "<code class='ticker'>ROB</code> robotics",
+              "<code class='ticker'>DRN</code> drones",
+              "languages such as <code class='ticker'>PYT</code> (Python) and <code class='ticker'>RST</code> (Rust)"
+            ]
+          },
+          {
+            title: "Health & Life Sciences",
+            items: [
+              "<code class='ticker'>MED</code> medicine",
+              "<code class='ticker'>GEN</code> genomics",
+              "<code class='ticker'>NEU</code> neuroscience",
+              "<code class='ticker'>MIC</code> microbiology",
+              "<code class='ticker'>IMM</code> immunology",
+              "<code class='ticker'>PHA</code> pharmaceuticals",
+              "<code class='ticker'>EPI</code> public health"
+            ]
+          },
+          {
+            title: "Earth & Space Sciences",
+            items: [
+              "<code class='ticker'>AST</code> astronomy",
+              "<code class='ticker'>PLA</code> planetary sciences",
+              "<code class='ticker'>ENV</code> climate & environment",
+              "<code class='ticker'>OCE</code> oceans",
+              "<code class='ticker'>GEO</code> geosciences",
+              "<code class='ticker'>AGR</code> agriculture"
+            ]
+          },
+          {
+            title: "Basic Sciences",
+            items: [
+              "<code class='ticker'>QPH</code> quantum physics",
+              "<code class='ticker'>HEP</code> particle physics",
+              "<code class='ticker'>CHM</code> chemistry",
+              "<code class='ticker'>MAT</code> materials",
+              "<code class='ticker'>MTH</code> mathematics",
+              "<code class='ticker'>PSY</code> psychology",
+              "<code class='ticker'>ARC</code> archaeology"
+            ]
+          }
+        ],
+        onScreenTitle: "What you see on screen",
+        onScreenItems: [
+          "<strong>Top news</strong> from all sources, with search and filters.",
+          "<strong>Topic news:</strong> only items about your chosen subject.",
+          "<strong>Activity chart:</strong> how many scientific papers a topic had per year. Spot whether a field is growing or cooling down, and compare two areas.",
+          "<strong>Heat map:</strong> which topics are most active right now.",
+          "<strong>Topic sheet:</strong> what it covers, which terms are tracked, and which sources are most relevant."
+        ],
+        onScreenNote: "The screen splits into up to 4 panels that you can arrange as you like and save. You can also pop a panel out to a second monitor.",
+        attentionTitle: "What stands out",
+        attentionItems: [
+          "When the same story appears in <strong>two or more different sources</strong>, it receives a <strong>high-impact</strong> badge.",
+          "Tags show the type of news: discovery, study, clinical trial, approval, launch, funding, regulation, or security vulnerability.",
+          "A headline ticker runs right below the command line with current highlights."
+        ],
+        sourcesTitle: "The sources",
+        sourcesIntro: "MoniTech follows <strong>over 130 public and recognized sources</strong>, divided into:",
+        sourcesList: [
+          "<strong>Scientific journals & publishers:</strong> Nature and Springer Nature, IEEE, PLOS, eLife, Frontiers, American Physical Society, Annual Reviews, among others.",
+          "<strong>Preprints:</strong> arXiv, bioRxiv, medRxiv and similar repositories where researchers share studies before formal peer review.",
+          "<strong>Government & research agencies:</strong> NASA, NOAA, CERN, ESA, ESO, NIST, the US National Library of Medicine, ECDC, CISA, among others.",
+          "<strong>Science & tech press:</strong> ScienceDaily, Phys.org, New Scientist, The Conversation, BBC, The Guardian, Wired, Universe Today, Carbon Brief, and many more.",
+          "<strong>Industry & engineering sources:</strong> specialized publications in semiconductors, energy, agriculture, drones, and electronics.",
+          "<strong>Official project & company channels:</strong> blogs for Python, Rust, and Go, and labs like Google DeepMind, OpenAI, Hugging Face, and Mistral AI.",
+          "<strong>Scientific publication databases:</strong> OpenAlex, used to measure topic activity in charts, and Crossref."
+        ],
+        sourcesGoodToKnowTitle: "Good to know about sources",
+        sourcesGoodToKnow: [
+          "<strong>All sources are public.</strong> MoniTech reads the feeds and open data services that sources themselves provide.",
+          "<strong>Content belongs to each source.</strong> MoniTech displays the title, a short summary, and the link. Full articles are read on the original site via the built-in reader or your browser.",
+          "<strong>Some sources may charge.</strong> Certain journals and newspapers require a subscription, registration, or payment for full text. Those terms are set by each source, not by MoniTech.",
+          "<strong>News appears in its original language.</strong> Most sources publish in English. App menus and buttons are in your language, but article text is not translated.",
+          "<strong>Always check the original source.</strong> Information is gathered automatically and may contain delays, errors, or omissions."
+        ],
+        privacyTitle: "Privacy",
+        privacyItems: [
+          "No registration or login required.",
+          "The app collects no data about you or what you read.",
+          "Your preferences and workspaces are saved only on your computer.",
+          "The app only accesses the internet to fetch news and publication data."
+        ],
+        languagesTitle: "Languages",
+        languagesIntro: "The interface is available in <strong>Portuguese, English, Spanish, French, Italian, and German</strong>.",
+        languagesItems: [
+          "On installation, MoniTech detects your Windows language; if it is not one of these, it opens in English.",
+          "To switch, use the <strong>About</strong> screen (ⓘ icon) or type, for example, <code class='ticker'>LANG EN</code>."
+        ],
+        gettingStartedTitle: "Getting started",
+        gettingStartedItems: [
+          "Install and open MoniTech Terminal.",
+          "Read and accept the terms of use (first launch only).",
+          "Type a topic code in the command line, e.g. <code class='ticker'>LLM</code>, and press Enter.",
+          "Type <code class='ticker'>IA</code> to view only artificial intelligence news.",
+          "Type <code class='ticker'>HELP</code> at any time to see all commands and shortcuts."
+        ],
+        freeTitle: "Free & no warranties",
+        freeText: "MoniTech Terminal is distributed <strong>free of charge</strong>. It is provided \"as is\", without warranties of any kind. The full terms are inside the app under <strong>About · Terms of Use</strong>."
+      },
+      es: {
+        metaTitle: "MoniTech Terminal — Ciencia y tecnología en tiempo real | iA Tech",
+        navBack: "← Volver a iA Tech",
+        badge: "Gratuito · Windows · En 6 idiomas · © 2026 Sandro Herculino da Silva / iATech",
+        subtitle: "Ciencia y tecnología en tiempo real, en un solo lugar.",
+        downloadCta: "Descarga Gratuita (Windows)",
+        releasesLink: "GitHub Releases (última versión)",
+        zoomHint: "Ampliar pantalla",
+        footer: "© 2026 Sandro Herculino da Silva / iATech — Distribuido gratuitamente.",
+        manifestoTitle: "Presentación y Motivación",
+        manifestoParas: [
+          "El mundo atraviesa una transformación sin precedentes, y la pregunta que queda es: ¿cómo mantener la relevancia humana en la ciencia, la investigación y la innovación?",
+          "Con el avance de la Inteligencia Artificial y la velocidad con que los descubrimientos quedan obsoletos, el listón cognitivo ha subido. Ya no podemos permitirnos aprender y enseñar modelos desfasados. Cuando pasamos años visualizando electrones girando en órbitas perfectas —como en los libros de texto tradicionales— creamos un sesgo cognitivo que dificulta comprender la realidad cuántica, la dualidad onda-partícula y la frontera real de la ciencia. Mantenerse actualizado exige multidisciplinariedad y herramientas a la altura de ese desafío.",
+          "Por eso creamos Terminal Monitech.",
+          "Inspirado en las terminales financieras de las bolsas de valores, la aplicación mapea hechos relevantes en la frontera del conocimiento en tiempo real.",
+          "<strong>Cómo funciona:</strong> El sistema debuta con 139 fuentes de feeds organizadas por tickers que conectan áreas de la ciencia y sus respectivos temas.",
+          "<strong>Acceso transparente:</strong> Terminal Monitech es gratuito. Actúa exclusivamente como una herramienta de monitoreo e investigación: todo el contenido se abre directamente en el sitio original, respetando íntegramente el trabajo, los paywalls y los inicios de sesión de cada publicación.",
+          "Nuestro objetivo es simple: ofrecer un radar eficiente para ayudar a investigadores, estudiantes y curiosos a atravesar esta nueva era del conocimiento."
+        ],
+        whatIsTitle: "Qué es",
+        whatIsParas: [
+          "Cada día surgen nuevos descubrimientos, estudios, lanzamientos y regulaciones en ciencia y tecnología, dispersos por cientos de revistas, agencias y portales. Seguir todo esto requiere tiempo, y lo importante se pierde entre el volumen.",
+          "MoniTech Terminal reúne esta información en una sola pantalla, organizada por tema y actualizada automáticamente. La idea proviene de las terminales usadas en los mercados financieros. Aquí, en lugar de acciones y cotizaciones, sigues el avance del conocimiento."
+        ],
+        whoForTitle: "Para quién es",
+        whoForItems: [
+          "<strong>Estudiantes:</strong> para seguir tu área y encontrar temas para trabajos y proyectos.",
+          "<strong>Investigadores:</strong> para saber qué se acaba de publicar y qué cobra fuerza en tu campo y en áreas vecinas.",
+          "<strong>Profesores:</strong> para llevar ejemplos actuales al aula y mantener los contenidos al día.",
+          "<strong>Empresas y startups:</strong> para seguir tendencias, tecnologías emergentes, regulaciones y movimientos del sector."
+        ],
+        howWorksTitle: "Cómo funciona",
+        tickersTitle: "Temas con códigos cortos",
+        tickersIntro: "Cada área del conocimiento tiene un código de 2 o 3 letras llamado ticker, como en los mercados financieros. Hay 54 temas listos, por ejemplo:",
+        tickersOutro: "Solo escribe el código en la línea de comandos para ver todo sobre ese tema.",
+        tickerGroups: [
+          { title: "Inteligencia artificial", items: ["<code class='ticker'>LLM</code> modelos de lenguaje", "<code class='ticker'>AGT</code> agentes de IA", "<code class='ticker'>ALN</code> seguridad de IA", "<code class='ticker'>AIS</code> IA aplicada a la ciencia", "y 7 temas más; <code class='ticker'>IA</code> los reúne todos"] },
+          { title: "Tecnología", items: ["<code class='ticker'>CPQ</code> computación cuántica", "<code class='ticker'>SEM</code> semiconductores", "<code class='ticker'>CYB</code> ciberseguridad", "<code class='ticker'>ROB</code> robótica", "<code class='ticker'>DRN</code> drones", "lenguajes como <code class='ticker'>PYT</code> (Python) y <code class='ticker'>RST</code> (Rust)"] },
+          { title: "Salud y vida", items: ["<code class='ticker'>MED</code> medicina", "<code class='ticker'>GEN</code> genómica", "<code class='ticker'>NEU</code> neurociencia", "<code class='ticker'>MIC</code> microbiología", "<code class='ticker'>IMM</code> inmunología", "<code class='ticker'>PHA</code> fármacos", "<code class='ticker'>EPI</code> salud pública"] },
+          { title: "Ciencias de la Tierra y del espacio", items: ["<code class='ticker'>AST</code> astronomía", "<code class='ticker'>PLA</code> ciencias planetarias", "<code class='ticker'>ENV</code> clima y medio ambiente", "<code class='ticker'>OCE</code> océanos", "<code class='ticker'>GEO</code> geociencias", "<code class='ticker'>AGR</code> agricultura"] },
+          { title: "Ciencias básicas", items: ["<code class='ticker'>QPH</code> física cuántica", "<code class='ticker'>HEP</code> partículas", "<code class='ticker'>CHM</code> química", "<code class='ticker'>MAT</code> materiales", "<code class='ticker'>MTH</code> matemáticas", "<code class='ticker'>PSY</code> psicología", "<code class='ticker'>ARC</code> arqueología"] }
+        ],
+        onScreenTitle: "Qué ves en la pantalla",
+        onScreenItems: [
+          "<strong>Noticias principales</strong> de todas las fuentes, con búsqueda y filtros.",
+          "<strong>Noticias de un tema:</strong> solo lo relacionado con el asunto elegido.",
+          "<strong>Gráfico de actividad:</strong> artículos científicos por año para detectar crecimiento y comparar áreas.",
+          "<strong>Mapa de calor:</strong> qué temas están más activos ahora.",
+          "<strong>Ficha del tema:</strong> cobertura, términos seguidos y fuentes más relevantes."
+        ],
+        onScreenNote: "La pantalla se divide en hasta 4 paneles que puedes organizar, guardar o llevar a un segundo monitor.",
+        attentionTitle: "Qué merece atención",
+        attentionItems: [
+          "Cuando un mismo tema aparece en <strong>dos o más fuentes distintas</strong>, recibe el sello de <strong>alto impacto</strong>.",
+          "Etiquetas indican el tipo de novedad: descubrimiento, estudio, ensayo clínico, aprobación, lanzamiento, financiación, regulación o vulnerabilidad.",
+          "Una banda de titulares muestra los destacados del momento."
+        ],
+        sourcesTitle: "Las fuentes",
+        sourcesIntro: "MoniTech sigue <strong>más de 130 fuentes públicas y reconocidas</strong>:",
+        sourcesList: [
+          "<strong>Revistas y editoriales científicas:</strong> Nature, Springer Nature, IEEE, PLOS, eLife, Frontiers, APS, Annual Reviews, entre otras.",
+          "<strong>Prepublicaciones:</strong> arXiv, bioRxiv, medRxiv y similares.",
+          "<strong>Agencias gubernamentales y de investigación:</strong> NASA, NOAA, CERN, ESA, ESO, NIST, NLM, ECDC, CISA, entre otras.",
+          "<strong>Prensa científica y tecnológica:</strong> ScienceDaily, Phys.org, New Scientist, The Conversation, BBC, The Guardian, Wired, Universe Today, Carbon Brief.",
+          "<strong>Industria e ingeniería:</strong> semiconductores, energía, agricultura, drones y electrónica.",
+          "<strong>Canales oficiales:</strong> blogs de Python, Rust, Go, Google DeepMind, OpenAI, Hugging Face y Mistral AI.",
+          "<strong>Bases de datos científicas:</strong> OpenAlex y Crossref."
+        ],
+        sourcesGoodToKnowTitle: "Bueno saber sobre las fuentes",
+        sourcesGoodToKnow: [
+          "<strong>Todas las fuentes son públicas.</strong> MoniTech lee feeds y servicios abiertos de datos.",
+          "<strong>El contenido pertenece a cada fuente.</strong> El artículo completo se lee en el sitio original.",
+          "<strong>Algunas fuentes pueden cobrar</strong> suscripción o registro para el texto completo.",
+          "<strong>Las noticias aparecen en su idioma original.</strong> La interfaz está traducida, pero no el texto de las noticias.",
+          "<strong>Verifica siempre la fuente original.</strong>"
+        ],
+        privacyTitle: "Privacidad",
+        privacyItems: [
+          "No requiere registro ni inicio de sesión.",
+          "No recopila datos sobre ti ni sobre lo que lees.",
+          "Tus preferencias se guardan solo en tu ordenador.",
+          "Solo accede a internet para obtener noticias y datos de publicaciones."
+        ],
+        languagesTitle: "Idiomas",
+        languagesIntro: "Interfaz disponible en <strong>portugués, inglés, español, francés, italiano y alemán</strong>.",
+        languagesItems: [
+          "Detecta automáticamente el idioma de Windows (inglés por defecto si no coincide).",
+          "Para cambiar, usa <strong>Acerca de</strong> (ⓘ) o escribe <code class='ticker'>LANG ES</code>."
+        ],
+        gettingStartedTitle: "Primeros pasos",
+        gettingStartedItems: [
+          "Instala y abre MoniTech Terminal.",
+          "Acepta los términos de uso la primera vez.",
+          "Escribe un código como <code class='ticker'>LLM</code> y pulsa Enter.",
+          "Escribe <code class='ticker'>IA</code> para noticias de inteligencia artificial.",
+          "Escribe <code class='ticker'>HELP</code> para ver todos los comandos."
+        ],
+        freeTitle: "Gratuito y sin garantías",
+        freeText: "MoniTech Terminal se distribuye <strong>gratuitamente</strong>, \"tal cual\", sin garantías de ningún tipo. Los términos completos están en <strong>Acerca de · Términos de uso</strong>."
+      },
+      de: {
+        metaTitle: "MoniTech Terminal — Wissenschaft & Technik in Echtzeit | iA Tech",
+        navBack: "← Zurück zu iA Tech",
+        badge: "Kostenlos · Windows · 6 Sprachen · © 2026 Sandro Herculino da Silva / iATech",
+        subtitle: "Wissenschaft und Technologie in Echtzeit an einem Ort.",
+        downloadCta: "Kostenloser Download (Windows)",
+        releasesLink: "GitHub Releases (neueste Version)",
+        zoomHint: "Ansicht vergrößern",
+        footer: "© 2026 Sandro Herculino da Silva / iATech — Kostenlos verteilt.",
+        manifestoTitle: "Vorstellung & Motivation",
+        manifestoParas: [
+          "Die Welt durchläuft einen beispiellosen Wandel, und es stellt sich die Frage: Wie bewahren wir die menschliche Relevanz in Wissenschaft, Forschung und Innovation?",
+          "Mit dem Fortschritt der Künstlichen Intelligenz und der Geschwindigkeit, mit der Erkenntnisse veralten, ist die kognitive Messlatte gestiegen. Wir können es uns nicht mehr leisten, veraltete Modelle zu lernen und zu lehren. Wenn wir jahrelang Elektronen in perfekten Kreisbahnen visualisieren — wie in traditionellen Lehrbüchern — entsteht eine kognitive Verzerrung, die das Verständnis der Quantenrealität, des Welle-Teilchen-Dualismus und der echten Wissenschaftsgrenze erschwert. Auf dem Laufenden zu bleiben erfordert Interdisziplinarität und Werkzeuge auf Augenhöhe.",
+          "Deshalb haben wir das MoniTech Terminal entwickelt.",
+          "Inspiriert von den Finanzterminals der Börsen bildet die Anwendung relevante Fakten an der Grenze des Wissens in Echtzeit ab.",
+          "<strong>So funktioniert es:</strong> Das System startet mit 139 Feed-Quellen, organisiert nach Tickern, die Wissenschaftsbereiche und ihre Themen verbinden.",
+          "<strong>Transparenter Zugang:</strong> MoniTech Terminal ist kostenlos. Es dient ausschließlich als Monitoring- und Recherche-Tool — alle Inhalte werden direkt auf der Originalseite geöffnet, unter voller Achtung von Arbeit, Paywalls und Logins.",
+          "Unser Ziel ist einfach: ein effizientes Radar für Forschende, Studierende und Neugierige in dieser neuen Ära des Wissens."
+        ],
+        whatIsTitle: "Was es ist",
+        whatIsParas: [
+          "Jeden Tag erscheinen neue Entdeckungen, Studien und Regulierungen in Wissenschaft und Technik — verstreut über Hunderte von Zeitschriften, Agenturen und Portalen.",
+          "MoniTech Terminal bündelt diese Informationen auf einem einzigen Bildschirm, thematisch sortiert und automatisch aktualisiert — wie ein Börsenterminal für den Fortschritt des Wissens."
+        ],
+        whoForTitle: "Für wen es gedacht ist",
+        whoForItems: [
+          "<strong>Studierende:</strong> um das eigene Fachgebiet zu verfolgen und Themen für Arbeiten zu finden.",
+          "<strong>Forschende:</strong> um sofort zu sehen, was neu veröffentlicht wurde und an Dynamik gewinnt.",
+          "<strong>Lehrende:</strong> um aktuelle Beispiele in den Unterricht zu bringen.",
+          "<strong>Unternehmen & Startups:</strong> um Trends, neue Technologien und Regulierungen im Blick zu behalten."
+        ],
+        howWorksTitle: "Wie es funktioniert",
+        tickersTitle: "Themen mit Kurzcodes",
+        tickersIntro: "Jedes Wissensgebiet hat einen 2- oder 3-stelligen Ticker-Code. Es gibt 54 fertige Themen, zum Beispiel:",
+        tickersOutro: "Geben Sie einfach den Code in die Befehlszeile ein.",
+        tickerGroups: [
+          { title: "Künstliche Intelligenz", items: ["<code class='ticker'>LLM</code> Sprachmodelle", "<code class='ticker'>AGT</code> KI-Agenten", "<code class='ticker'>ALN</code> KI-Sicherheit", "<code class='ticker'>AIS</code> KI in der Wissenschaft", "und 7 weitere; <code class='ticker'>IA</code> bündelt alle"] },
+          { title: "Technologie", items: ["<code class='ticker'>CPQ</code> Quantencomputing", "<code class='ticker'>SEM</code> Halbleiter", "<code class='ticker'>CYB</code> Cybersicherheit", "<code class='ticker'>ROB</code> Robotik", "<code class='ticker'>DRN</code> Drohnen", "Sprachen wie <code class='ticker'>PYT</code> & <code class='ticker'>RST</code>"] },
+          { title: "Gesundheit & Leben", items: ["<code class='ticker'>MED</code> Medizin", "<code class='ticker'>GEN</code> Genomik", "<code class='ticker'>NEU</code> Neurowissenschaften", "<code class='ticker'>MIC</code> Mikrobiologie", "<code class='ticker'>IMM</code> Immunologie", "<code class='ticker'>PHA</code> Pharmazie", "<code class='ticker'>EPI</code> Öffentliche Gesundheit"] },
+          { title: "Erde & Weltraum", items: ["<code class='ticker'>AST</code> Astronomie", "<code class='ticker'>PLA</code> Planetenforschung", "<code class='ticker'>ENV</code> Klima & Umwelt", "<code class='ticker'>OCE</code> Ozeane", "<code class='ticker'>GEO</code> Geowissenschaften", "<code class='ticker'>AGR</code> Landwirtschaft"] },
+          { title: "Grundlagenwissenschaften", items: ["<code class='ticker'>QPH</code> Quantenphysik", "<code class='ticker'>HEP</code> Teilchenphysik", "<code class='ticker'>CHM</code> Chemie", "<code class='ticker'>MAT</code> Materialien", "<code class='ticker'>MTH</code> Mathematik", "<code class='ticker'>PSY</code> Psychologie", "<code class='ticker'>ARC</code> Archäologie"] }
+        ],
+        onScreenTitle: "Was Sie auf dem Bildschirm sehen",
+        onScreenItems: [
+          "<strong>Top-Nachrichten</strong> aus allen Quellen mit Suche und Filtern.",
+          "<strong>Themen-Nachrichten:</strong> nur Meldungen zum gewählten Thema.",
+          "<strong>Aktivitätsdiagramm:</strong> wissenschaftliche Publikationen pro Jahr und Themenvergleich.",
+          "<strong>Heatmap:</strong> welche Themen aktuell am aktivsten sind.",
+          "<strong>Themen-Steckbrief:</strong> Abdeckung, überwachte Begriffe und wichtigste Quellen."
+        ],
+        onScreenNote: "Der Bildschirm lässt sich in bis zu 4 Bereiche teilen, speichern und auf einen zweiten Monitor auslagern.",
+        attentionTitle: "Was Aufmerksamkeit verdient",
+        attentionItems: [
+          "Erscheint dasselbe Thema in <strong>zwei oder mehr Quellen</strong>, erhält es das Siegel <strong>Hohe Relevanz</strong>.",
+          "Tags zeigen die Art der Meldung (Entdeckung, Studie, Zulassung, Regulierung, Sicherheitslücke usw.).",
+          "Ein Schlagzeilen-Ticker läuft direkt unter der Befehlszeile."
+        ],
+        sourcesTitle: "Die Quellen",
+        sourcesIntro: "MoniTech verfolgt <strong>über 130 öffentliche und anerkannte Quellen</strong>:",
+        sourcesList: [
+          "<strong>Wissenschaftliche Verlage:</strong> Nature, Springer Nature, IEEE, PLOS, eLife, Frontiers, APS, Annual Reviews.",
+          "<strong>Preprints:</strong> arXiv, bioRxiv, medRxiv u. a.",
+          "<strong>Behörden & Forschungsagenturen:</strong> NASA, NOAA, CERN, ESA, ESO, NIST, NLM, ECDC, CISA.",
+          "<strong>Wissenschafts- & Technikpresse:</strong> ScienceDaily, Phys.org, New Scientist, The Conversation, BBC, The Guardian, Wired, Carbon Brief.",
+          "<strong>Industrie & Technik:</strong> Halbleiter, Energie, Landwirtschaft, Drohnen, Elektronik.",
+          "<strong>Offizielle Kanäle:</strong> Python, Rust, Go, Google DeepMind, OpenAI, Hugging Face, Mistral AI.",
+          "<strong>Publikationsdatenbanken:</strong> OpenAlex und Crossref."
+        ],
+        sourcesGoodToKnowTitle: "Gut zu wissen",
+        sourcesGoodToKnow: [
+          "<strong>Alle Quellen sind öffentlich</strong> (Feeds und offene Datendienste).",
+          "<strong>Die Inhalte gehören den jeweiligen Quellen</strong> und werden im Original geöffnet.",
+          "<strong>Einige Quellen können kostenpflichtig sein</strong> (Abo/Login).",
+          "<strong>Nachrichten erscheinen in Originalsprache</strong> (meist Englisch); die App-Oberfläche ist übersetzt.",
+          "<strong>Prüfen Sie stets die Originalquelle.</strong>"
+        ],
+        privacyTitle: "Datenschutz",
+        privacyItems: [
+          "Keine Registrierung oder Anmeldung erforderlich.",
+          "Keine Erfassung Ihrer Daten oder Lesegewohnheiten.",
+          "Einstellungen werden nur lokal auf Ihrem Computer gespeichert.",
+          "Internetzugriff nur zum Abrufen von Nachrichten und Publikationsdaten."
+        ],
+        languagesTitle: "Sprachen",
+        languagesIntro: "Verfügbar in <strong>Portugiesisch, Englisch, Spanisch, Französisch, Italienisch und Deutsch</strong>.",
+        languagesItems: [
+          "Erkennt automatisch die Windows-Sprache (sonst Englisch).",
+          "Wechsel über <strong>Über</strong> (ⓘ) oder Befehl <code class='ticker'>LANG DE</code>."
+        ],
+        gettingStartedTitle: "Erste Schritte",
+        gettingStartedItems: [
+          "MoniTech Terminal installieren und öffnen.",
+          "Nutzungsbedingungen beim ersten Start akzeptieren.",
+          "Code eingeben, z. B. <code class='ticker'>LLM</code>, und Enter drücken.",
+          "<code class='ticker'>IA</code> für KI-Nachrichten eingeben.",
+          "<code class='ticker'>HELP</code> zeigt jederzeit alle Befehle."
+        ],
+        freeTitle: "Kostenlos & ohne Gewähr",
+        freeText: "MoniTech Terminal wird <strong>kostenlos</strong> \"wie besehen\" ohne Gewährleistung bereitgestellt. Vollständige Bedingungen unter <strong>Über · Nutzungsbedingungen</strong>."
+      },
+      it: {
+        metaTitle: "MoniTech Terminal — Scienza e tecnologia in tempo reale | iA Tech",
+        navBack: "← Torna a iA Tech",
+        badge: "Gratuito · Windows · 6 lingue · © 2026 Sandro Herculino da Silva / iATech",
+        subtitle: "Scienza e tecnologia in tempo reale, in un unico posto.",
+        downloadCta: "Download Gratuito (Windows)",
+        releasesLink: "GitHub Releases (ultima versione)",
+        zoomHint: "Ingrandisci schermo",
+        footer: "© 2026 Sandro Herculino da Silva / iATech — Distribuito gratuitamente.",
+        manifestoTitle: "Presentazione e Motivazione",
+        manifestoParas: [
+          "Il mondo sta attraversando una trasformazione senza precedenti, e la domanda resta: come mantenere la rilevanza umana nella scienza, nella ricerca e nell'innovazione?",
+          "Con l'avanzare dell'Intelligenza Artificiale e la rapidità con cui le scoperte diventano obsolete, l'asticella cognitiva si è alzata. Non possiamo più permetterci di imparare e insegnare modelli superati. Quando passiamo anni a visualizzare elettroni che ruotano in orbite perfette — come nei libri di testo tradizionali — creiamo un bias cognitivo che ostacola la comprensione della realtà quantistica, del dualismo onda-particella e della vera frontiera della scienza. Rimanere aggiornati richiede multidisciplinarietà e strumenti all'altezza.",
+          "Ecco perché abbiamo creato Terminal Monitech.",
+          "Ispirato ai terminali finanziari delle borse valori, l'applicazione mappa in tempo reale i fatti rilevanti alla frontiera della conoscenza.",
+          "<strong>Come funziona:</strong> Il sistema debutta con 139 fonti di feed organizzate per ticker che collegano aree della scienza e relativi temi.",
+          "<strong>Accesso trasparente:</strong> Terminal Monitech è gratuito. Agisce esclusivamente come strumento di monitoraggio e ricerca: ogni contenuto si apre direttamente sul sito originale, rispettando integralmente il lavoro, i paywall e i login di ciascuna pubblicazione.",
+          "Il nostro obiettivo è semplice: offrire un radar efficiente per aiutare ricercatori, studenti e curiosi ad attraversare questa nuova era della conoscenza."
+        ],
+        whatIsTitle: "Cos'è",
+        whatIsParas: [
+          "Ogni giorno emergono nuove scoperte, studi e normative in scienza e tecnologia, sparsi tra centinaia di riviste, agenzie e portali.",
+          "MoniTech Terminal riunisce queste informazioni in un'unica schermata, organizzata per tema e aggiornata automaticamente, proprio come un terminale finanziario per l'avanzamento della conoscenza."
+        ],
+        whoForTitle: "A chi è rivolto",
+        whoForItems: [
+          "<strong>Studenti:</strong> per seguire il proprio ambito e trovare spunti per tesi e progetti.",
+          "<strong>Ricercatori:</strong> per sapere cosa è appena stato pubblicato e cosa sta guadagnando slancio.",
+          "<strong>Docenti:</strong> per portare esempi attuali in aula.",
+          "<strong>Aziende e startup:</strong> per monitorare trend, tecnologie emergenti e normative."
+        ],
+        howWorksTitle: "Come funziona",
+        tickersTitle: "Temi con codici brevi",
+        tickersIntro: "Ogni area ha un codice ticker di 2 o 3 lettere. Sono pronti 54 temi, ad esempio:",
+        tickersOutro: "Digita il codice nella riga di comando per vedere tutto su quel tema.",
+        tickerGroups: [
+          { title: "Intelligenza artificiale", items: ["<code class='ticker'>LLM</code> modelli linguistici", "<code class='ticker'>AGT</code> agenti IA", "<code class='ticker'>ALN</code> sicurezza IA", "<code class='ticker'>AIS</code> IA per la scienza", "e altri 7 temi; <code class='ticker'>IA</code> li riunisce tutti"] },
+          { title: "Tecnologia", items: ["<code class='ticker'>CPQ</code> calcolo quantistico", "<code class='ticker'>SEM</code> semiconduttori", "<code class='ticker'>CYB</code> cybersicurezza", "<code class='ticker'>ROB</code> robotica", "<code class='ticker'>DRN</code> droni", "linguaggi come <code class='ticker'>PYT</code> e <code class='ticker'>RST</code>"] },
+          { title: "Salute e vita", items: ["<code class='ticker'>MED</code> medicina", "<code class='ticker'>GEN</code> genomica", "<code class='ticker'>NEU</code> neuroscienze", "<code class='ticker'>MIC</code> microbiologia", "<code class='ticker'>IMM</code> immunologia", "<code class='ticker'>PHA</code> farmaci", "<code class='ticker'>EPI</code> sanità pubblica"] },
+          { title: "Scienze della Terra e dello spazio", items: ["<code class='ticker'>AST</code> astronomia", "<code class='ticker'>PLA</code> scienze planetarie", "<code class='ticker'>ENV</code> clima e ambiente", "<code class='ticker'>OCE</code> oceani", "<code class='ticker'>GEO</code> geoscienze", "<code class='ticker'>AGR</code> agricoltura"] },
+          { title: "Scienze di base", items: ["<code class='ticker'>QPH</code> fisica quantistica", "<code class='ticker'>HEP</code> particelle", "<code class='ticker'>CHM</code> chimica", "<code class='ticker'>MAT</code> materiali", "<code class='ticker'>MTH</code> matematica", "<code class='ticker'>PSY</code> psicologia", "<code class='ticker'>ARC</code> archeologia"] }
+        ],
+        onScreenTitle: "Cosa vedi sullo schermo",
+        onScreenItems: [
+          "<strong>Notizie principali</strong> da tutte le fonti, con ricerca e filtri.",
+          "<strong>Notizie di un tema:</strong> solo ciò che riguarda l'argomento scelto.",
+          "<strong>Grafico di attività:</strong> articoli scientifici per anno e confronto tra aree.",
+          "<strong>Mappa di calore:</strong> quali temi sono più attivi ora.",
+          "<strong>Scheda del tema:</strong> copertura, termini monitorati e fonti principali."
+        ],
+        onScreenNote: "Lo schermo si divide fino a 4 pannelli salvabili e spostabili su un secondo monitor.",
+        attentionTitle: "Cosa merita attenzione",
+        attentionItems: [
+          "Quando lo stesso argomento appare in <strong>due o più fonti diverse</strong>, riceve il badge <strong>alto impatto</strong>.",
+          "Etichette mostrano il tipo di novità (scoperta, studio, approvazione, regolamentazione, vulnerabilità).",
+          "Una barra dei titoli scorre sotto la riga di comando."
+        ],
+        sourcesTitle: "Le fonti",
+        sourcesIntro: "MoniTech segue <strong>oltre 130 fonti pubbliche e riconosciute</strong>:",
+        sourcesList: [
+          "<strong>Riviste ed editori scientifici:</strong> Nature, Springer Nature, IEEE, PLOS, eLife, Frontiers, APS, Annual Reviews.",
+          "<strong>Preprint:</strong> arXiv, bioRxiv, medRxiv e simili.",
+          "<strong>Agenzie governative e di ricerca:</strong> NASA, NOAA, CERN, ESA, ESO, NIST, NLM, ECDC, CISA.",
+          "<strong>Stampa scientifica e tecnologica:</strong> ScienceDaily, Phys.org, New Scientist, The Conversation, BBC, The Guardian, Wired, Carbon Brief.",
+          "<strong>Industria e ingegneria:</strong> semiconduttori, energia, agricoltura, droni, elettronica.",
+          "<strong>Canali ufficiali:</strong> Python, Rust, Go, Google DeepMind, OpenAI, Hugging Face, Mistral AI.",
+          "<strong>Banche dati scientifiche:</strong> OpenAlex e Crossref."
+        ],
+        sourcesGoodToKnowTitle: "Buono a sapersi",
+        sourcesGoodToKnow: [
+          "<strong>Tutte le fonti sono pubbliche</strong> (feed e servizi dati aperti).",
+          "<strong>Il contenuto appartiene a ciascuna fonte</strong> e si apre sul sito originale.",
+          "<strong>Alcune fonti possono richiedere abbonamento</strong> per il testo completo.",
+          "<strong>Le notizie appaiono nella lingua originale</strong>; l'interfaccia è tradotta.",
+          "<strong>Verifica sempre la fonte originale.</strong>"
+        ],
+        privacyTitle: "Privacy",
+        privacyItems: [
+          "Nessuna registrazione o login richiesto.",
+          "Nessuna raccolta di dati su di te o su ciò che leggi.",
+          "Preferenze salvate solo sul tuo computer.",
+          "Accesso a internet solo per scaricare notizie e dati."
+        ],
+        languagesTitle: "Lingue",
+        languagesIntro: "Interfaccia disponibile in <strong>portoghese, inglese, spagnolo, francese, italiano e tedesco</strong>.",
+        languagesItems: [
+          "Rileva automaticamente la lingua di Windows (altrimenti inglese).",
+          "Per cambiare, usa <strong>Info</strong> (ⓘ) o digita <code class='ticker'>LANG IT</code>."
+        ],
+        gettingStartedTitle: "Primi passi",
+        gettingStartedItems: [
+          "Installa e apri MoniTech Terminal.",
+          "Accetta i termini d'uso al primo avvio.",
+          "Digita un codice come <code class='ticker'>LLM</code> e premi Invio.",
+          "Digita <code class='ticker'>IA</code> per le notizie sull'intelligenza artificiale.",
+          "Digita <code class='ticker'>HELP</code> in qualsiasi momento."
+        ],
+        freeTitle: "Gratuito e senza garanzie",
+        freeText: "MoniTech Terminal è distribuito <strong>gratuitamente</strong>, \"così com'è\", senza garanzie. Termini completi in <strong>Info · Termini d'uso</strong>."
+      },
+      fr: {
+        metaTitle: "MoniTech Terminal — Science et technologie en temps réel | iA Tech",
+        navBack: "← Retour à iA Tech",
+        badge: "Gratuit · Windows · 6 langues · © 2026 Sandro Herculino da Silva / iATech",
+        subtitle: "La science et la technologie en temps réel, au même endroit.",
+        downloadCta: "Téléchargement Gratuit (Windows)",
+        releasesLink: "GitHub Releases (dernière version)",
+        zoomHint: "Agrandir l'écran",
+        footer: "© 2026 Sandro Herculino da Silva / iATech — Distribué gratuitement.",
+        manifestoTitle: "Présentation & Motivation",
+        manifestoParas: [
+          "Le monde traverse une transformation sans précédent, et la question demeure : comment préserver la pertinence humaine dans la science, la recherche et l'innovation ?",
+          "Avec l'essor de l'Intelligence Artificielle et la vitesse à laquelle les découvertes deviennent obsolètes, la barre cognitive s'est élevée. Nous ne pouvons plus nous permettre d'apprendre et d'enseigner des modèles dépassés. Lorsque nous passons des années à visualiser des électrons tournant sur des orbites parfaites — comme dans les manuels traditionnels — nous créons un biais cognitif qui rend plus difficile la compréhension de la réalité quantique, de la dualité onde-particule et de la véritable frontière de la science. Rester à jour exige de la pluridisciplinarité et des outils à la hauteur.",
+          "C'est pourquoi nous avons créé Terminal Monitech.",
+          "Inspirée des terminaux financiers des bourses, l'application cartographie en temps réel les faits marquants à la frontière de la connaissance.",
+          "<strong>Comment ça marche :</strong> Le système démarre avec 139 sources de flux organisées par tickers reliant les domaines scientifiques et leurs thèmes.",
+          "<strong>Accès transparent :</strong> Terminal Monitech est gratuit. Il agit exclusivement comme un outil de veille et de recherche : chaque contenu s'ouvre directement sur le site d'origine, dans le respect total du travail, des paywalls et des connexions de chaque publication.",
+          "Notre objectif est simple : offrir un radar efficace pour aider chercheurs, étudiants et curieux à traverser cette nouvelle ère de la connaissance."
+        ],
+        whatIsTitle: "Qu'est-ce que c'est",
+        whatIsParas: [
+          "Chaque jour apporte de nouvelles découvertes, études et régulations en science et technologie, dispersées dans des centaines de revues, agences et portails.",
+          "MoniTech Terminal rassemble ces informations sur un seul écran, classées par thème et mises à jour automatiquement, à l'image d'un terminal financier dédié à l'avancée du savoir."
+        ],
+        whoForTitle: "À qui s'adresse-t-il",
+        whoForItems: [
+          "<strong>Étudiants :</strong> pour suivre votre domaine et trouver des sujets de mémoires et projets.",
+          "<strong>Chercheurs :</strong> pour savoir ce qui vient d'être publié et ce qui prend de l'ampleur.",
+          "<strong>Enseignants :</strong> pour illustrer vos cours avec des exemples actuels.",
+          "<strong>Entreprises & startups :</strong> pour suivre les tendances, technologies émergentes et régulations."
+        ],
+        howWorksTitle: "Comment ça marche",
+        tickersTitle: "Thèmes avec codes courts",
+        tickersIntro: "Chaque domaine possède un code ticker de 2 ou 3 lettres. 54 thèmes sont prêts, par exemple :",
+        tickersOutro: "Tapez simplement le code dans la ligne de commande.",
+        tickerGroups: [
+          { title: "Intelligence artificielle", items: ["<code class='ticker'>LLM</code> modèles de langage", "<code class='ticker'>AGT</code> agents d'IA", "<code class='ticker'>ALN</code> sûreté de l'IA", "<code class='ticker'>AIS</code> IA pour la science", "et 7 autres thèmes ; <code class='ticker'>IA</code> les réunit tous"] },
+          { title: "Technologie", items: ["<code class='ticker'>CPQ</code> informatique quantique", "<code class='ticker'>SEM</code> semi-conducteurs", "<code class='ticker'>CYB</code> cybersécurité", "<code class='ticker'>ROB</code> robotique", "<code class='ticker'>DRN</code> drones", "langages comme <code class='ticker'>PYT</code> et <code class='ticker'>RST</code>"] },
+          { title: "Santé & vie", items: ["<code class='ticker'>MED</code> médecine", "<code class='ticker'>GEN</code> génomique", "<code class='ticker'>NEU</code> neurosciences", "<code class='ticker'>MIC</code> microbiologie", "<code class='ticker'>IMM</code> immunologie", "<code class='ticker'>PHA</code> pharmacie", "<code class='ticker'>EPI</code> santé publique"] },
+          { title: "Sciences de la Terre & espace", items: ["<code class='ticker'>AST</code> astronomie", "<code class='ticker'>PLA</code> planétologie", "<code class='ticker'>ENV</code> climat & environnement", "<code class='ticker'>OCE</code> océans", "<code class='ticker'>GEO</code> géosciences", "<code class='ticker'>AGR</code> agriculture"] },
+          { title: "Sciences fondamentales", items: ["<code class='ticker'>QPH</code> physique quantique", "<code class='ticker'>HEP</code> particules", "<code class='ticker'>CHM</code> chimie", "<code class='ticker'>MAT</code> matériaux", "<code class='ticker'>MTH</code> mathématiques", "<code class='ticker'>PSY</code> psychologie", "<code class='ticker'>ARC</code> archéologie"] }
+        ],
+        onScreenTitle: "Ce que vous voyez à l'écran",
+        onScreenItems: [
+          "<strong>Actualités principales</strong> de toutes les sources, avec recherche et filtres.",
+          "<strong>Actualités d'un thème :</strong> uniquement le sujet choisi.",
+          "<strong>Graphique d'activité :</strong> publications scientifiques par an et comparaison entre domaines.",
+          "<strong>Carte thermique :</strong> les thèmes les plus actifs du moment.",
+          "<strong>Fiche du thème :</strong> couverture, termes suivis et sources clés."
+        ],
+        onScreenNote: "L'écran se divise en 4 panneaux maximum, enregistrables et déplaçables sur un second moniteur.",
+        attentionTitle: "Ce qui mérite l'attention",
+        attentionItems: [
+          "Lorsqu'un même sujet apparaît dans <strong>deux sources différentes ou plus</strong>, il reçoit le badge <strong>fort impact</strong>.",
+          "Des étiquettes indiquent le type d'actualité (découverte, étude, approbation, régulation, vulnérabilité).",
+          "Un bandeau de titres défile sous la ligne de commande."
+        ],
+        sourcesTitle: "Les sources",
+        sourcesIntro: "MoniTech suit <strong>plus de 130 sources publiques et reconnues</strong> :",
+        sourcesList: [
+          "<strong>Revues et éditeurs scientifiques :</strong> Nature, Springer Nature, IEEE, PLOS, eLife, Frontiers, APS, Annual Reviews.",
+          "<strong>Prépublications :</strong> arXiv, bioRxiv, medRxiv, etc.",
+          "<strong>Agences gouvernementales et de recherche :</strong> NASA, NOAA, CERN, ESA, ESO, NIST, NLM, ECDC, CISA.",
+          "<strong>Presse scientifique et technique :</strong> ScienceDaily, Phys.org, New Scientist, The Conversation, BBC, The Guardian, Wired, Carbon Brief.",
+          "<strong>Industrie et ingénierie :</strong> semi-conducteurs, énergie, agriculture, drones, électronique.",
+          "<strong>Canaux officiels :</strong> Python, Rust, Go, Google DeepMind, OpenAI, Hugging Face, Mistral AI.",
+          "<strong>Bases de données scientifiques :</strong> OpenAlex et Crossref."
+        ],
+        sourcesGoodToKnowTitle: "Bon à savoir",
+        sourcesGoodToKnow: [
+          "<strong>Toutes les sources sont publiques</strong> (flux et services de données ouverts).",
+          "<strong>Le contenu appartient à chaque source</strong> et s'ouvre sur le site d'origine.",
+          "<strong>Certaines sources peuvent être payantes</strong> pour le texte intégral.",
+          "<strong>Les actualités restent dans leur langue d'origine</strong> ; l'interface est traduite.",
+          "<strong>Vérifiez toujours la source originale.</strong>"
+        ],
+        privacyTitle: "Confidentialité",
+        privacyItems: [
+          "Aucune inscription ni connexion requise.",
+          "Aucune collecte de données sur vous ou vos lectures.",
+          "Vos préférences restent sur votre ordinateur.",
+          "Accès internet uniquement pour récupérer les actualités et données."
+        ],
+        languagesTitle: "Langues",
+        languagesIntro: "Interface disponible en <strong>portugais, anglais, espagnol, français, italien et allemand</strong>.",
+        languagesItems: [
+          "Détecte automatiquement la langue de Windows (sinon anglais).",
+          "Pour changer : écran <strong>À propos</strong> (ⓘ) ou commande <code class='ticker'>LANG FR</code>."
+        ],
+        gettingStartedTitle: "Premiers pas",
+        gettingStartedItems: [
+          "Installez et ouvrez MoniTech Terminal.",
+          "Acceptez les conditions d'utilisation au premier lancement.",
+          "Tapez un code comme <code class='ticker'>LLM</code> et appuyez sur Entrée.",
+          "Tapez <code class='ticker'>IA</code> pour l'actualité de l'IA.",
+          "Tapez <code class='ticker'>HELP</code> à tout moment."
+        ],
+        freeTitle: "Gratuit et sans garantie",
+        freeText: "MoniTech Terminal est distribué <strong>gratuitement</strong>, « tel quel », sans garantie d'aucune sorte. Conditions complètes dans <strong>À propos · Conditions d'utilisation</strong>."
+      }
+    };
+
+    const SUPPORTED_LANGS = ['pt', 'en', 'es', 'de', 'it', 'fr'];
+
+    function detectBrowserLang() {
+      const saved = localStorage.getItem('monitech_lang');
+      if (saved && SUPPORTED_LANGS.includes(saved)) return saved;
+      const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
+      for (const l of langs) {
+        const code = l.toLowerCase().split('-')[0];
+        if (SUPPORTED_LANGS.includes(code)) return code;
+      }
+      return 'en';
+    }
+
+    function renderList(items) {
+      return `<ul>${items.map(i => `<li>${i}</li>`).join('')}</ul>`;
+    }
+
+    function renderOrderedList(items) {
+      return `<ol>${items.map(i => `<li>${i}</li>`).join('')}</ol>`;
+    }
+
+    function setLanguage(lang) {
+      if (!SUPPORTED_LANGS.includes(lang)) lang = 'en';
+      localStorage.setItem('monitech_lang', lang);
+      const t = TRANSLATIONS[lang];
+
+      document.documentElement.lang = lang;
+      document.title = t.metaTitle;
+      document.getElementById('nav-back').textContent = t.navBack;
+      document.getElementById('hero-badge').textContent = t.badge;
+      document.getElementById('hero-subtitle').textContent = t.subtitle;
+      document.getElementById('cta-download-text').textContent = t.downloadCta;
+      document.getElementById('cta-releases-link').textContent = t.releasesLink;
+      document.getElementById('zoom-hint-text').textContent = t.zoomHint;
+      document.getElementById('footer-copy').textContent = t.footer;
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+
+      const tickerCards = t.tickerGroups.map(g => `
+        <div class="ticker-group">
+          <div class="ticker-group-title">${g.title}</div>
+          <ul class="ticker-list">${g.items.map(i => `<li>${i}</li>`).join('')}</ul>
+        </div>
+      `).join('');
+
+      document.getElementById('content-root').innerHTML = `
+        <section class="section-card manifesto">
+          <h2>${t.manifestoTitle}</h2>
+          ${t.manifestoParas.map(p => `<p>${p}</p>`).join('')}
+        </section>
+
+        <section class="section-card">
+          <h2>${t.whatIsTitle}</h2>
+          ${t.whatIsParas.map(p => `<p>${p}</p>`).join('')}
+        </section>
+
+        <section class="section-card">
+          <h2>${t.whoForTitle}</h2>
+          ${renderList(t.whoForItems)}
+        </section>
+
+        <section class="section-card">
+          <h2>${t.howWorksTitle}</h2>
+          <h3>${t.tickersTitle}</h3>
+          <p>${t.tickersIntro}</p>
+          <div class="ticker-groups">${tickerCards}</div>
+          <p>${t.tickersOutro}</p>
+
+          <h3>${t.onScreenTitle}</h3>
+          ${renderList(t.onScreenItems)}
+          <p style="margin-top:14px;">${t.onScreenNote}</p>
+
+          <h3>${t.attentionTitle}</h3>
+          ${renderList(t.attentionItems)}
+        </section>
+
+        <section class="section-card">
+          <h2>${t.sourcesTitle}</h2>
+          <p>${t.sourcesIntro}</p>
+          ${renderList(t.sourcesList)}
+          <h3>${t.sourcesGoodToKnowTitle}</h3>
+          ${renderList(t.sourcesGoodToKnow)}
+        </section>
+
+        <section class="section-card">
+          <h2>${t.privacyTitle}</h2>
+          ${renderList(t.privacyItems)}
+        </section>
+
+        <section class="section-card">
+          <h2>${t.languagesTitle}</h2>
+          <p>${t.languagesIntro}</p>
+          ${renderList(t.languagesItems)}
+        </section>
+
+        <section class="section-card">
+          <h2>${t.gettingStartedTitle}</h2>
+          ${renderOrderedList(t.gettingStartedItems)}
+        </section>
+
+        <section class="section-card">
+          <h2>${t.freeTitle}</h2>
+          <p>${t.freeText}</p>
+        </section>
+      `;
+    }
+
+    // Language switcher events
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
+    });
+
+    // Lightbox logic
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lb-img');
+    const openBtn = document.getElementById('open-lightbox');
+    const closeBtn = document.getElementById('lb-close');
+    const toggleZoomBtn = document.getElementById('lb-toggle-zoom');
+
+    function openLightbox() {
+      lightbox.classList.add('open');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      lbImg.classList.remove('zoomed');
+      document.body.style.overflow = '';
+    }
+
+    openBtn.addEventListener('click', openLightbox);
+    openBtn.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openLightbox();
+      }
+    });
+    closeBtn.addEventListener('click', closeLightbox);
+    toggleZoomBtn.addEventListener('click', () => lbImg.classList.toggle('zoomed'));
+    lbImg.addEventListener('click', () => lbImg.classList.toggle('zoomed'));
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+    });
+
+    // Initialize
+    setLanguage(detectBrowserLang());
+  </script>
+</body>
+
+</html>
