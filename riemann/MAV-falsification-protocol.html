@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A falsification protocol for a claimed AI-assisted proof of the Riemann Hypothesis, attacking both the proof and the verification systems.">
+  <title>A Proposal for the Adversarial Falsification of a Claimed Proof of the Riemann Hypothesis</title>
+  <style>
+    :root {
+      --background: #f5f6f8;
+      --surface: #ffffff;
+      --text: #20242b;
+      --muted: #626b78;
+      --accent: #234f78;
+      --border: #dce1e7;
+      --soft: #edf2f7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 40px 20px;
+      background: var(--background);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.7;
+    }
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 56px 64px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    header {
+      padding-bottom: 30px;
+      margin-bottom: 36px;
+      border-bottom: 2px solid var(--accent);
+    }
+    h1 { margin: 0 0 18px; color: var(--accent); font-size: 2.1rem; line-height: 1.25; }
+    h2 { margin-top: 42px; padding-bottom: 9px; color: var(--accent); font-size: 1.5rem; border-bottom: 1px solid var(--border); }
+    h3 { margin-top: 28px; color: #34495e; font-size: 1.12rem; }
+    p { margin: 14px 0; }
+    ul, ol { padding-left: 26px; }
+    li { margin: 9px 0; }
+    .subtitle { color: var(--muted); font-size: 1.05rem; }
+    .note {
+      margin: 24px 0;
+      padding: 18px 22px;
+      background: var(--soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 4px;
+    }
+    .phase {
+      margin: 26px 0;
+      padding: 20px 24px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+    }
+    .phase.core { border: 2px solid var(--accent); }
+    .phase h3 { margin-top: 0; }
+    .objective { color: var(--muted); font-size: 0.95rem; }
+    .conclusion { margin-top: 42px; padding: 24px; background: var(--soft); border-radius: 7px; }
+    table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 0.95rem; }
+    th, td { text-align: left; padding: 9px 12px; border: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--soft); }
+    code { background: var(--soft); padding: 1px 5px; border-radius: 3px; font-size: 0.92em; }
+    footer { margin-top: 44px; padding-top: 18px; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); }
+    @media (max-width: 700px) {
+      body { padding: 12px; }
+      main { padding: 28px 22px; }
+      h1 { font-size: 1.65rem; }
+    }
+    @media print {
+      body { padding: 0; background: white; }
+      main { max-width: none; border: none; padding: 20px; }
+      .phase { break-inside: avoid; }
+    }
+  </style>
+</head>
+
+<body>
+<main>
+
+  <header>
+    <h1>A Proposal for the Adversarial Falsification of a Claimed Proof of the Riemann Hypothesis</h1>
+    <p class="subtitle">
+      Multi-Agent Adversarial Verification (MAV): a falsification protocol
+      that attacks both the proof and the systems that check it.
+      It is not a certification process.
+    </p>
+  </header>
+
+  <section>
+    <h2>1. Introduction: Motivation, Scope and Nature of the Protocol</h2>
+
+    <p>
+      Artificial intelligence systems are becoming capable of producing advanced
+      mathematical arguments. This raises a practical question: how should a claimed
+      proof produced with substantial AI assistance be tested, especially when the
+      claim is as consequential as a proof of the Riemann Hypothesis?
+    </p>
+
+    <p>
+      Formal proof assistants such as Lean can establish that a proof object is
+      accepted by a specified kernel, relative to the system's axioms, definitions,
+      imported libraries and formalized statement. That is a strong result, but it is
+      a result inside a defined environment. It does not by itself settle whether the
+      environment is sound, whether the formalized statement is the intended one, or
+      whether the toolchain checked what it was believed to check.
+    </p>
+
+    <h3>1.1. What this protocol is and is not</h3>
+
+    <ul>
+      <li><strong>It is a falsification protocol.</strong> Its goal is to search, with substantial and documented effort, for any reason the claim might be wrong, in the proof and in the verification infrastructure alike.</li>
+      <li><strong>It is not a certifier.</strong> It does not prove correctness and does not issue an "approved" verdict. Its strongest possible positive output is a record of what was attempted, with what resources, and that no confirmed defect was found within that scope.</li>
+      <li><strong>It is asymmetric by design.</strong> A single reproducible, confirmed defect is decisive. The absence of defects never is. The protocol is built around that asymmetry.</li>
+    </ul>
+
+    <h3>1.2. The problem of scale</h3>
+
+    <p>
+      A formal proof of this magnitude may contain millions of expressions and an
+      equally large dependency tree. Complete human reading is infeasible, and
+      verifying the verification systems is a problem of comparable size to producing
+      the proof. This protocol therefore does <em>not</em> rely on exhaustive human
+      review. It relies instead on machine-checkable adversarial artifacts:
+      reproducible counterexamples, minimized failing cases, differential
+      disagreements between independent checkers, and measured detection rates of
+      the adversarial reviewers themselves. Human attention is reserved for the one
+      small object where scale does not apply (the formal theorem statement) and for
+      triaging the findings that the adversarial processes produce.
+    </p>
+
+    <div class="note">
+      <strong>Central principle:</strong>
+      A verification process should not merely seek confirmation. It should
+      systematically attempt to discover every plausible reason why its conclusion
+      might be wrong, including reasons located in the verifiers themselves.
+    </div>
+  </section>
+
+  <section>
+    <h2>2. Potentially Fragile Aspects</h2>
+
+    <p>
+      These are categories of risk to be investigated. They are not assertions that
+      any particular proof or verifier is defective.
+    </p>
+
+    <h3>2.1. Complexity of the proof</h3>
+    <p>
+      Even if every individual step appears reasonable, a very large artifact may
+      contain unintended dependencies, unused-but-dangerous imports or inconsistent
+      local assumptions that are invisible to ordinary inspection.
+    </p>
+
+    <h3>2.2. Dependence on a formal verification system</h3>
+    <p>
+      A proof assistant's conclusions depend on the correctness of its trusted
+      components: the kernel, the way terms reach the kernel, and the environment in
+      which the proof is checked. A verifier is software, and must be treated as an
+      object that can fail rather than as an unquestionable authority.
+    </p>
+
+    <h3>2.3. The formalization gap</h3>
+    <p>
+      A formal system can correctly prove a proposition that does not faithfully
+      represent the original statement. Proof assistants use total functions with
+      conventional values at degenerate points (for example, division by zero),
+      so a statement may be trivial, vacuous or subtly different from the intended
+      Riemann Hypothesis without any error being reported.
+    </p>
+
+    <h3>2.4. Shared dependencies and correlated failures</h3>
+    <p>
+      Running a proof through several tools is not independent confirmation if they
+      share libraries, parsers, export formats, axioms or conversion steps. Agreement
+      between dependent tools can create an illusion of independence.
+    </p>
+
+    <h3>2.5. Limitations of AI-based review</h3>
+    <p>
+      Two models may share training data, reasoning patterns and blind spots. AI
+      review is additional evidence, never a substitute for machine-checked
+      evidence. Its detection power must be measured, not assumed (see Phase 5).
+    </p>
+
+    <h3>2.6. The verifier itself may be vulnerable</h3>
+    <p>
+      A verifier that wrongly accepts an invalid proof object defeats the purpose of
+      formal verification. The verification infrastructure, including Lean and its
+      kernel, must therefore be a direct target of adversarial examination,
+      not merely a tool used to examine something else.
+    </p>
+
+    <h3>2.7. Limits of human review</h3>
+    <p>
+      At this scale, human review cannot be the primary safeguard. Any design that
+      silently depends on it should be treated as having an unexamined assumption.
+    </p>
+  </section>
+
+  <section>
+    <h2>3. Proposed Protocol: Multi-Agent Adversarial Verification (MAV)</h2>
+
+    <p>
+      MAV is organized into seven phases. They are ordered so that cheap, eliminating
+      checks come first. Phases 5 and 6 are the adversarial core.
+    </p>
+
+    <div class="phase">
+      <h3>Phase 1 — Statement Fidelity and Sanity Testing</h3>
+      <p class="objective"><strong>Objective:</strong> Establish, before spending further effort, that the formal theorem is the intended statement and is not trivial.</p>
+      <ul>
+        <li>Freeze the formal statement and its full definitional closure before any other phase starts, and record its hash.</li>
+        <li>Compare it with the conventional statement of the Riemann Hypothesis and with independently produced public formalizations, where they exist.</li>
+        <li>Inspect quantifiers, domains, conventions, and every definition imported from libraries.</li>
+        <li>Run automated sanity tests: prove known properties of the defined objects (e.g. trivial zeros, functional equation), check that hypotheses are satisfiable, and check that the statement is not vacuously or trivially true under junk-value conventions.</li>
+        <li>Request independent back-translations of the formal statement into conventional mathematics and compare them.</li>
+      </ul>
+      <p><strong>Expected result:</strong> A documented correspondence between the intended statement and the proposition actually formalized, plus sanity-test evidence. Failure here ends the evaluation early.</p>
+    </div>
+
+    <div class="phase">
+      <h3>Phase 2 — Formal Derivation and Axiom Audit</h3>
+      <p class="objective"><strong>Objective:</strong> Establish exactly what was checked, under which assumptions.</p>
+      <ul>
+        <li>Obtain the complete artifact and its exact version; record toolchain, library and dependency versions.</li>
+        <li>Verify acceptance by the designated proof assistant and kernel in a clean, reproducible environment.</li>
+        <li>List all axioms the theorem depends on (e.g. via <code>#print axioms</code>). Reject <code>sorryAx</code> and any non-standard axiom unless explicitly justified.</li>
+        <li>Detect and audit uses of <code>native_decide</code>, <code>Lean.ofReduceBool</code>, <code>unsafe</code>, <code>implemented_by</code>, <code>extern</code>, custom macros, tactics and other metaprogramming that enlarge the trusted base or alter what reaches the kernel.</li>
+        <li>Check for unintended imports and for any environment modification outside the normal declaration path.</li>
+      </ul>
+      <p><strong>Expected result:</strong> A reproducible record of the derivation's status and of every element added to the trusted base.</p>
+    </div>
+
+    <div class="phase">
+      <h3>Phase 3 — Independent Re-checking</h3>
+      <p class="objective"><strong>Objective:</strong> Reduce dependence on a single verification implementation.</p>
+      <ul>
+        <li>Check the same proof object with independently developed kernel implementations and checkers, where technically feasible.</li>
+        <li>Compare outcomes and investigate every discrepancy with minimized reproducible cases.</li>
+        <li>Map shared dependencies (export formats, parsers, libraries, language runtimes) and state how independent each path actually is.</li>
+      </ul>
+      <p><strong>Expected result:</strong> Evidence under distinct verification paths, with common assumptions documented rather than hidden.</p>
+    </div>
+
+    <div class="phase">
+      <h3>Phase 4 — Automated Structural Analysis</h3>
+      <p class="objective"><strong>Objective:</strong> Examine the proof's global structure by machine, since it cannot be read exhaustively.</p>
+      <ul>
+        <li>Build and analyze the full dependency graph of definitions, lemmas and imports.</li>
+        <li>Identify unused or suspicious hypotheses, unexpected dependency patterns, and results that are proven but never connected to the main theorem.</li>
+        <li>Identify the small set of load-bearing intermediate results and produce a machine-assisted summary of the argument's skeleton for use by the red teams.</li>
+      </ul>
+      <p><strong>Expected result:</strong> A structural map that focuses adversarial effort on the parts that carry the argument.</p>
+    </div>
+
+    <div class="phase core">
+      <h3>Phase 5 — Adversarial Mathematical Red Team</h3>
+      <p class="objective"><strong>Objective:</strong> Actively attempt to find a flaw in the proof, and measure how well the attempt can work.</p>
+      <ul>
+        <li>Use advanced models, preferably from different model families and developers, each given the explicit mission of disproving the claim.</li>
+        <li>Provide substantial compute and context, and use multiple specialized agents on different parts of the proof, guided by the Phase 4 map.</li>
+        <li>Keep initial reviews independent, without exposure to the producer's explanations or to other reviewers' conclusions.</li>
+        <li>Require every alleged flaw to come with a precise argument or, preferably, a reproducible formal counterexample.</li>
+        <li><strong>Calibrate detection power:</strong> secretly seed known-flawed variants of comparable proofs and measure how often the red teams find them. Report this detection rate; without it, "no flaw found" has no interpretable meaning.</li>
+        <li>An additional blind experiment may use the proof-producing model in a fresh session without disclosing the adversarial objective. It offers another perspective but not guaranteed independence.</li>
+      </ul>
+      <p><strong>Expected result:</strong> A structured report of findings, plus the red teams' measured detection rate on seeded flaws.</p>
+    </div>
+
+    <div class="phase core">
+      <h3>Phase 6 — Adversarial Attack on the Verification Systems</h3>
+      <p class="objective"><strong>Objective:</strong> Treat Lean, its kernel and the surrounding toolchain as targets, and try to make them accept something false.</p>
+
+      <p>
+        This phase attacks the verifiers directly. The aim is to find any way in which
+        a system could accept an invalid proof object, or accept a proof of a statement
+        different from the one believed to be checked. Dedicated agents, independent
+        from the Phase 5 teams and kept unaware of the proof producer's reasoning,
+        carry it out in isolated environments.
+      </p>
+
+      <table>
+        <tr><th>Attack surface</th><th>Examples of adversarial work</th></tr>
+        <tr><td>Kernel soundness</td><td>Review of type-checking rules and known-risk areas such as universe levels, definitional equality, eta, proof irrelevance, quotients, inductive types (nested and mutual), projections and literal handling; study of past soundness bugs and patches; regression tests built from them.</td></tr>
+        <tr><td>Differential testing</td><td>Generate and mutate terms and declarations; run independent kernels and checkers on them; investigate every disagreement with minimized cases.</td></tr>
+        <tr><td>Rejection testing</td><td>Corrupt valid proof objects in controlled ways and confirm every checker rejects them. A checker that accepts a corrupted proof is a confirmed defect.</td></tr>
+        <tr><td>Path to the kernel</td><td>Elaborator, macros, tactics, declaration-adding interfaces, and any route that could place a term in the environment without full kernel checking.</td></tr>
+        <tr><td>Extended trust base</td><td>Native-code reduction and evaluation paths, <code>unsafe</code> and foreign-function features, compiler and runtime behaviour that can influence checking.</td></tr>
+        <tr><td>Serialization and conversion</td><td>Parsers, export and import formats, object-file handling and any artifact conversion between the proof and each independent checker.</td></tr>
+        <tr><td>Libraries</td><td>Definitions and lemmas in imported libraries that the theorem depends on, including their conventions at degenerate points.</td></tr>
+        <tr><td>Resource and environment effects</td><td>Timeouts, memory limits, non-determinism and platform differences that could cause a check to report success without completing.</td></tr>
+      </table>
+
+      <ul>
+        <li>All fuzzing, mutation and exploit-oriented testing is conducted in isolated environments.</li>
+        <li>Any confirmed flaw in a third-party verifier is reported to its maintainers through responsible disclosure.</li>
+        <li>The phase leverages existing community efforts (public kernel test suites, independent kernel reimplementations, past audits) instead of reproducing them, and concentrates new effort on the trusted components this particular proof actually relies on.</li>
+      </ul>
+
+      <p><strong>Expected result:</strong> A verifier attack report listing systems examined, trusted components, attack coverage, discrepancies and confirmed defects, with the limits of the attempt stated explicitly.</p>
+    </div>
+
+    <div class="phase">
+      <h3>Phase 7 — Provenance and Reproducibility</h3>
+      <p class="objective"><strong>Objective:</strong> Ensure every result refers to the exact artifacts that were examined.</p>
+      <ul>
+        <li>Record artifact hashes for the frozen statement, the proof object and every dependency.</li>
+        <li>Document every transformation between the statement, the proof and each checker's input.</li>
+        <li>Preserve exact verifier versions, execution environments, logs and test inputs.</li>
+        <li>Make every finding, positive or negative, reproducible by a third party.</li>
+      </ul>
+      <p><strong>Expected result:</strong> A traceable evidence trail connecting the claim, the artifacts, the attacks attempted and their outcomes.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>4. Multi-Agent Architecture</h2>
+
+    <p>
+      MAV should not depend on a single model or tool. Responsibilities are separated so
+      that no party grades its own work.
+    </p>
+
+    <h3>4.1. Proof Producer</h3>
+    <p>The system or team that generates the proof and its formal representation. It does not choose the reviewers or the attack scope.</p>
+
+    <h3>4.2. Mathematical Red Team</h3>
+    <p>Independent models and agents attempting to refute the proof (Phase 5).</p>
+
+    <h3>4.3. Formal Checking Team</h3>
+    <p>Independent tools and agents running Phases 2 and 3.</p>
+
+    <h3>4.4. Verifier Red Team</h3>
+    <p>Independent agents attacking the verification infrastructure (Phase 6). It is separate from the Mathematical Red Team.</p>
+
+    <h3>4.5. Coordination and Evidence Layer</h3>
+    <p>Organizes investigations, preserves evidence, tracks open issues, runs the seeded-flaw calibration, and triages findings. A small group of human experts participates here for triage and for the Phase 1 statement review, not for exhaustive proof reading.</p>
+
+    <div class="note">
+      <strong>Independence requirement:</strong>
+      Agents are not independent merely because they have different names or
+      interfaces. Model families, training exposure, tools, libraries, formal
+      assumptions and verification dependencies must be examined and reported.
+    </div>
+  </section>
+
+  <section>
+    <h2>5. Evidence Management and Findings Classification</h2>
+
+    <p>
+      Every finding is recorded in a structured form so that speculation is never
+      confused with a demonstrated defect.
+    </p>
+
+    <ul>
+      <li><strong>Confirmed defect:</strong> a reproducible mathematical, formal or implementation error that invalidates a relevant part of the claim or of the verification chain.</li>
+      <li><strong>Potential defect:</strong> a plausible weakness requiring further investigation.</li>
+      <li><strong>Unresolved discrepancy:</strong> tools or reviewers produce incompatible results that are not yet explained.</li>
+      <li><strong>Unverified assumption:</strong> a dependency, axiom, definition or environmental condition whose role is not established.</li>
+      <li><strong>No defect found within scope:</strong> an attack was attempted and found nothing. This label is only valid together with a recorded scope, method, resources used and, where applicable, the detection rate for seeded flaws.</li>
+    </ul>
+
+    <p>
+      Each finding includes artifact version, affected component, reproduction
+      procedure, supporting evidence, severity and resolution status.
+    </p>
+  </section>
+
+  <section>
+    <h2>6. Output: Coverage Report and Stopping Criteria</h2>
+
+    <p>
+      The protocol does not produce an accept-or-reject verdict. It produces a
+      <strong>coverage report</strong> across the seven phases stating:
+    </p>
+
+    <ol>
+      <li>Which statement was tested, and the sanity-test evidence.</li>
+      <li>Which axioms and trusted-base extensions the result depends on.</li>
+      <li>Which independent checkers were used and how independent they actually are.</li>
+      <li>What structural analysis was performed.</li>
+      <li>What the mathematical red teams attempted, with what resources, and their measured detection rate on seeded flaws.</li>
+      <li>What attacks were run against which verification components, and with what results.</li>
+      <li>Which artifacts and environments the results refer to, and how to reproduce them.</li>
+    </ol>
+
+    <p>
+      <strong>Stopping criteria</strong> concern adversarial effort, not approval:
+      the agreed compute and time budget is exhausted, and successive adversarial
+      rounds have stopped producing new findings. Stopping does not mean the claim is
+      correct. Any confirmed defect ends the evaluation of the claim as stated.
+    </p>
+
+    <p>
+      A failure to find a flaw is not a proof of correctness. A discrepancy between
+      verifiers is not by itself a proof of invalidity; it is an unexplained result that must be
+      understood before confidence in any verification outcome can be maintained.
+    </p>
+  </section>
+
+  <section>
+    <h2>7. Guiding Principles</h2>
+
+    <ul>
+      <li><strong>Falsification over confirmation:</strong> search for failure, do not collect confirmations.</li>
+      <li><strong>Attack the verifiers too:</strong> the verification infrastructure is part of the chain of trust and a legitimate target.</li>
+      <li><strong>Machine-checkable evidence:</strong> prefer artifacts that can be re-run over opinions that must be believed.</li>
+      <li><strong>Measured, not assumed, detection power:</strong> a negative result is only as informative as the attack that produced it.</li>
+      <li><strong>Independence:</strong> critical conclusions should not depend on a single model, implementation or institution.</li>
+      <li><strong>Reproducibility and transparency:</strong> assumptions, dependencies, scope, limitations and open issues are documented.</li>
+      <li><strong>Separation of concerns:</strong> mathematical validity, formal correctness, software reliability and semantic fidelity are examined separately.</li>
+    </ul>
+  </section>
+
+  <section class="conclusion">
+    <h2>8. Conclusion</h2>
+
+    <p>
+      Formal proof assistants are an essential foundation for rigorous verification,
+      but confidence in a major result should not rest on a single successful
+      verification run. MAV proposes to attack the claim from several directions at
+      once: the fidelity of the formal statement, the derivation and its assumptions,
+      independent checkers, the mathematical argument, and the verification systems
+      themselves.
+    </p>
+
+    <p>
+      Its central contribution is a dedicated adversarial process against the
+      verification infrastructure, together with the calibration of the adversaries
+      so that negative results carry measurable meaning. Because exhaustive human
+      review is infeasible at this scale, the protocol replaces it with reproducible
+      adversarial evidence.
+    </p>
+
+    <p>
+      <strong>
+        A major mathematical claim deserves more than a successful verification
+        run. It deserves a serious, documented and independent attempt to prove it
+        wrong, including an attempt to prove the verifiers wrong.
+      </strong>
+    </p>
+  </section>
+
+  <footer>
+    <p><strong>Document type:</strong> Falsification methodology proposal</p>
+    <p><strong>Protocol:</strong> Multi-Agent Adversarial Verification (MAV)</p>
+    <p>
+      This document proposes a methodology. It does not certify, endorse or reject
+      any particular proof of the Riemann Hypothesis, and a run of the protocol
+      does not constitute a proof of correctness.
+    </p>
+  </footer>
+
+</main>
+</body>
+</html>
