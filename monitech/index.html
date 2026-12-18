@@ -281,8 +281,15 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       margin-bottom: 32px;
+    }
+
+    .cta-buttons-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
     }
 
     .cta-download-btn {
@@ -292,9 +299,9 @@
       background: var(--accent);
       color: #ffffff;
       font-family: var(--display);
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 700;
-      padding: 14px 28px;
+      padding: 13px 22px;
       border-radius: 12px;
       text-decoration: none;
       box-shadow: 0 8px 20px -4px rgba(2, 132, 199, 0.45);
@@ -305,6 +312,17 @@
       background: var(--accent-dark);
       transform: translateY(-1px);
       box-shadow: 0 10px 24px -4px rgba(3, 105, 161, 0.5);
+    }
+
+    .cta-download-btn.secondary {
+      background: var(--terminal-bg);
+      border: 1px solid var(--terminal-border);
+      box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.25);
+    }
+
+    .cta-download-btn.secondary:hover {
+      background: #1e293b;
+      box-shadow: 0 8px 20px -4px rgba(15, 23, 42, 0.35);
     }
 
     .cta-releases-link {
@@ -628,10 +646,20 @@
       <p class="hero-subtitle" id="hero-subtitle"></p>
 
       <div class="hero-cta-group">
-        <a href="https://github.com/sandrohsilva/terminal-monitech-releases/releases/download/v1.0.0/monitech-1.0.0.Setup.exe"
-          class="cta-download-btn" id="cta-download-btn" target="_blank" rel="noopener noreferrer">
-          ⬇ <span id="cta-download-text"></span>
-        </a>
+        <div class="cta-buttons-row">
+          <a href="https://github.com/sandrohsilva/terminal-monitech-releases/releases/download/v1.0.1/monitech-1.0.1.Setup.exe"
+            class="cta-download-btn" id="cta-download-btn" target="_blank" rel="noopener noreferrer">
+            ⬇ <span id="cta-download-text"></span>
+          </a>
+          <a href="https://github.com/sandrohsilva/terminal-monitech-releases/releases/download/v1.0.1/monitech_1.0.1_amd64.deb"
+            class="cta-download-btn secondary" id="cta-download-deb-btn" target="_blank" rel="noopener noreferrer">
+            ⬇ <span id="cta-download-deb-text"></span>
+          </a>
+          <a href="https://github.com/sandrohsilva/terminal-monitech-releases/releases/download/v1.0.1/monitech-1.0.1-1.x86_64.rpm"
+            class="cta-download-btn secondary" id="cta-download-rpm-btn" target="_blank" rel="noopener noreferrer">
+            ⬇ <span id="cta-download-rpm-text"></span>
+          </a>
+        </div>
         <a href="https://github.com/sandrohsilva/terminal-monitech-releases/releases/latest"
           class="cta-releases-link" id="cta-releases-link" target="_blank" rel="noopener noreferrer"></a>
       </div>
@@ -672,7 +700,9 @@
         navBack: "← Voltar para iA Tech",
         badge: "Gratuito · Windows · Em 6 idiomas · © 2026 Sandro Herculino da Silva / iATech",
         subtitle: "Ciência e tecnologia em tempo real, num só lugar.",
-        downloadCta: "Download Gratuito (Windows)",
+        downloadCta: "Download Windows (.exe)",
+        downloadDeb: "Download Linux (.deb)",
+        downloadRpm: "Download Linux (.rpm)",
         releasesLink: "GitHub Releases (última versão)",
         zoomHint: "Ampliar tela",
         footer: "© 2026 Sandro Herculino da Silva / iATech — Distribuído gratuitamente.",
@@ -823,7 +853,9 @@
         navBack: "← Back to iA Tech",
         badge: "Free · Windows · 6 Languages · © 2026 Sandro Herculino da Silva / iATech",
         subtitle: "Science and technology in real time, in one place.",
-        downloadCta: "Free Download (Windows)",
+        downloadCta: "Download Windows (.exe)",
+        downloadDeb: "Download Linux (.deb)",
+        downloadRpm: "Download Linux (.rpm)",
         releasesLink: "GitHub Releases (latest version)",
         zoomHint: "Expand screenshot",
         footer: "© 2026 Sandro Herculino da Silva / iATech — Distributed free of charge.",
@@ -974,7 +1006,9 @@
         navBack: "← Volver a iA Tech",
         badge: "Gratuito · Windows · En 6 idiomas · © 2026 Sandro Herculino da Silva / iATech",
         subtitle: "Ciencia y tecnología en tiempo real, en un solo lugar.",
-        downloadCta: "Descarga Gratuita (Windows)",
+        downloadCta: "Descargar Windows (.exe)",
+        downloadDeb: "Descargar Linux (.deb)",
+        downloadRpm: "Descargar Linux (.rpm)",
         releasesLink: "GitHub Releases (última versión)",
         zoomHint: "Ampliar pantalla",
         footer: "© 2026 Sandro Herculino da Silva / iATech — Distribuido gratuitamente.",
@@ -1074,7 +1108,9 @@
         navBack: "← Zurück zu iA Tech",
         badge: "Kostenlos · Windows · 6 Sprachen · © 2026 Sandro Herculino da Silva / iATech",
         subtitle: "Wissenschaft und Technologie in Echtzeit an einem Ort.",
-        downloadCta: "Kostenloser Download (Windows)",
+        downloadCta: "Download Windows (.exe)",
+        downloadDeb: "Download Linux (.deb)",
+        downloadRpm: "Download Linux (.rpm)",
         releasesLink: "GitHub Releases (neueste Version)",
         zoomHint: "Ansicht vergrößern",
         footer: "© 2026 Sandro Herculino da Silva / iATech — Kostenlos verteilt.",
@@ -1174,7 +1210,9 @@
         navBack: "← Torna a iA Tech",
         badge: "Gratuito · Windows · 6 lingue · © 2026 Sandro Herculino da Silva / iATech",
         subtitle: "Scienza e tecnologia in tempo reale, in un unico posto.",
-        downloadCta: "Download Gratuito (Windows)",
+        downloadCta: "Download Windows (.exe)",
+        downloadDeb: "Download Linux (.deb)",
+        downloadRpm: "Download Linux (.rpm)",
         releasesLink: "GitHub Releases (ultima versione)",
         zoomHint: "Ingrandisci schermo",
         footer: "© 2026 Sandro Herculino da Silva / iATech — Distribuito gratuitamente.",
@@ -1274,7 +1312,9 @@
         navBack: "← Retour à iA Tech",
         badge: "Gratuit · Windows · 6 langues · © 2026 Sandro Herculino da Silva / iATech",
         subtitle: "La science et la technologie en temps réel, au même endroit.",
-        downloadCta: "Téléchargement Gratuit (Windows)",
+        downloadCta: "Télécharger Windows (.exe)",
+        downloadDeb: "Télécharger Linux (.deb)",
+        downloadRpm: "Télécharger Linux (.rpm)",
         releasesLink: "GitHub Releases (dernière version)",
         zoomHint: "Agrandir l'écran",
         footer: "© 2026 Sandro Herculino da Silva / iATech — Distribué gratuitement.",
@@ -1403,6 +1443,8 @@
       document.getElementById('hero-badge').textContent = t.badge;
       document.getElementById('hero-subtitle').textContent = t.subtitle;
       document.getElementById('cta-download-text').textContent = t.downloadCta;
+      document.getElementById('cta-download-deb-text').textContent = t.downloadDeb;
+      document.getElementById('cta-download-rpm-text').textContent = t.downloadRpm;
       document.getElementById('cta-releases-link').textContent = t.releasesLink;
       document.getElementById('zoom-hint-text').textContent = t.zoomHint;
       document.getElementById('footer-copy').textContent = t.footer;
