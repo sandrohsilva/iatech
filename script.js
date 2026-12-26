@@ -105,8 +105,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // --- Email Obfuscation & Copy to Clipboard ---
   // Base64 encoded email string to protect from automated spam bots
-  // Original email: atendimento.iatech@gmail.com.br
-  const obfuscatedEmailB64 = "YXRlbmRpbWVudG8uaWF0ZWNoQGdtYWlsLmNvbS5icg==";
+  // Original email: contato@iatech.com.br
+  const obfuscatedEmailB64 = "Y29udGF0b0BpYXRlY2guY29tLmJy";
   
   const emailContainer = document.getElementById('email-placeholder');
   const emailMailtoBtn = document.getElementById('email-mailto-btn');
@@ -119,7 +119,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Decode email string in browser memory only
     decodedEmail = atob(obfuscatedEmailB64);
   } catch (e) {
-    decodedEmail = "atendimento.iatech [at] gmail.com.br";
+    decodedEmail = "contato [at] iatech.com.br";
   }
 
   // Inject decoded email into DOM dynamically
