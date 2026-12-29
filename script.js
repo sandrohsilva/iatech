@@ -103,6 +103,25 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  // --- Hero Concept Image & Quote Language Detection (PT vs EN fallback) ---
+  const conceptImg = document.getElementById('hero-concept-img');
+  const conceptQuote = document.getElementById('hero-concept-quote');
+  if (conceptImg && conceptQuote) {
+    const langs = navigator.languages && navigator.languages.length
+      ? navigator.languages
+      : [navigator.language || 'en'];
+    const isPt = langs.some(l => l.toLowerCase().startsWith('pt'));
+    if (isPt) {
+      conceptImg.src = 'webp/coneito-pt.webp';
+      conceptImg.alt = 'iA Tech - Conceito';
+      conceptQuote.textContent = 'O mundo investe bilhões procurando respostas cada vez mais longe. A pesquisa que vai definir o nosso futuro está a um palmo.';
+    } else {
+      conceptImg.src = 'webp/conceito-en.webp';
+      conceptImg.alt = 'iA Tech - Concept';
+      conceptQuote.textContent = "The world invests billions searching for answers ever further away. The research that will define our future is within arm's reach.";
+    }
+  }
+
   // --- Email Obfuscation & Copy to Clipboard ---
   // Base64 encoded email string to protect from automated spam bots
   // Original email: contato@iatech.com.br

@@ -76,11 +76,6 @@
         <li><a href="#curso-pc-gamer" id="nav-curso-link" class="nav-link-highlight">Curso PC-GAMER</a></li>
         <li><a href="#contato" class="portal-nav-link">Contato</a></li>
       </ul>
-
-      <div class="badge-status">
-        <span class="badge-dot"></span>
-        <span>Site em Migração</span>
-      </div>
     </div>
   </header>
 
@@ -93,10 +88,16 @@
   <main id="portal-main">
     <!-- Hero Section -->
     <section class="hero container">
-      <!-- White card background to match white background of logo.webp 800x800 -->
-      <div class="hero-logo-wrapper">
-        <img src="logo.webp" alt="iA Tech - Inteligência Artificial" class="hero-logo-img">
+      <!-- Concept 9:16 image (PT or EN fallback based on browser language) -->
+      <div class="hero-concept-wrapper" style="display: flex; justify-content: center; margin: 0 auto 24px;">
+        <img id="hero-concept-img" src="webp/coneito-pt.webp" alt="iA Tech - Conceito"
+          style="width: 100%; max-width: 340px; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 16px; box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.55); border: 1px solid rgba(255, 255, 255, 0.12); display: block;">
       </div>
+
+      <p id="hero-concept-quote"
+        style="max-width: 700px; margin: 0 auto 28px; font-size: clamp(1.1rem, 2.2vw, 1.35rem); font-weight: 600; line-height: 1.55; color: #f8fafc; background: rgba(15, 23, 42, 0.65); border-left: 4px solid #38bdf8; padding: 16px 22px; border-radius: 10px; text-align: left;">
+        O mundo investe bilhões procurando respostas cada vez mais longe. A pesquisa que vai definir o nosso futuro está a um palmo.
+      </p>
       <!--
       <h1 class="hero-title"></h1>
 
@@ -117,21 +118,6 @@
         </a>
       </div>
  -->
-      <p class="hero-subtitle">
-        <strong>iA Tech</strong> é um site para divulgação de sistemas e apps desenvolvidos para empresas e pessoas,
-        nossos sistemas
-        são focados em armazenamento e processamento na infra estrutura do cliente, ou seja: no seu PC, Servidor, Rede,
-        Smartphone.
-        Optamos por essa abordagem para garantir privacidade, segurança e propriedade dos dados, nossos sistemas o
-        cliente é o dono do dado,
-        não trabalhamos com aluguel de sistemas, trabalhamos com venda e suporte. Você compra uma vez e usa para sempre.
-        Os apps na PlayStore,
-        são gratuitos e monetizados com propagandas ADS, e se o usuário desejar pode pagar assinatura para remover as
-        propagandas, os dados
-        permancem no aparelho do usuário, não são enviados ou processados em nenhum servidor, nem nosso, nem de
-        terceiros.
-
-      </p>
 
       <div class="hero-cta-group">
         <a href="#produtos" class="btn btn-primary portal-nav-link">
