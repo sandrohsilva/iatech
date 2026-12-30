@@ -1,6 +1,7 @@
 # robots.txt for iA Tech
 User-agent: *
 Allow: /
+Allow: /app-ads.txt
 
 # Sitemap
 Sitemap: https://iatech.com.br/sitemap.xml
